@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>FKOS Subang Gen 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFCFA;--ink:#0E3B2A;--muted:#5C7268;--line:#DDE7DD;--green:#1F7A4D;--mid:#7FBF8E;--leaf:#DDEFD8;--nanas:#F2B705;--org:44px 120px 44px 44px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:6px}
+.d{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;letter-spacing:-.035em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;height:46px;padding:0 26px;border-radius:999px;background:var(--green);color:#fff;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#186640;transform:translateY(-2px)}
+.btn.o{background:transparent;color:inherit;border:1.5px solid currentColor}
+.ph{background:repeating-radial-gradient(ellipse at 25% 115%,transparent 0 15px,rgba(255,255,255,.22) 15px 17px),linear-gradient(160deg,#7FBF8E,#1F7A4D);color:rgba(255,255,255,.75);font-size:13px;display:grid;place-items:center;overflow:hidden}
+.ph.b{background-color:#0E3B2A;background-image:repeating-radial-gradient(ellipse at 75% 115%,transparent 0 15px,rgba(255,255,255,.14) 15px 17px),linear-gradient(160deg,#1F7A4D,#0E3B2A)}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:background .3s,box-shadow .3s}
+nav.s{background:rgba(251,252,250,.88);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+.menu{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:96px 0 18vh;background:linear-gradient(#FBFCFA 50%,#E9F4E4)}
+.giant{position:relative;z-index:1;font-size:clamp(130px,36vw,470px);line-height:.82;font-weight:800;color:var(--ink);margin:0;display:flex;transform:translateY(calc(var(--s,0)*.12px))}
+.ov{overflow:hidden;display:block;padding:.04em .01em 0}
+.ov span{display:block;transform:translateY(105%);animation:up 1.1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s + .2s)}
+@keyframes up{to{transform:none}}
+.blob{position:absolute;z-index:2;left:56%;top:30%;width:clamp(150px,20vw,270px);aspect-ratio:3/4;border-radius:var(--org);transform:rotate(calc(7deg + var(--s,0)*.012deg)) translateY(calc(var(--s,0)*-.08px));box-shadow:0 30px 60px -30px rgba(14,59,42,.55);opacity:0;animation:fade 1s .9s forwards}
+@keyframes fade{to{opacity:1}}
+.sub{position:relative;z-index:3;margin-top:24px;opacity:0;animation:fade 1s 1.2s forwards}
+.sub b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(14px,2.2vw,22px);letter-spacing:.32em;font-weight:600}
+.sub span{display:block;margin-top:8px;color:var(--muted);font-size:16px}
+.glass{position:absolute;z-index:3;padding:14px 20px;border-radius:22px;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px -18px rgba(14,59,42,.4);text-align:left;font-size:13px;color:var(--muted);animation:fl 6s ease-in-out infinite,fade 1s 1.5s backwards}
+.glass b{display:block;font-size:28px;line-height:1.1;color:var(--ink);font-family:"Bricolage Grotesque",sans-serif}
+.g1{left:6%;bottom:24vh}.g2{right:6%;top:30%;animation-delay:-3s,1.5s}
+@keyframes fl{50%{transform:translateY(-12px)}}
+.hills{position:absolute;left:0;right:0;bottom:0;height:34vh;z-index:0;pointer-events:none}
+.hills svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+/* reveal */
+.r{opacity:0;transform:translateY(44px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1),clip-path 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.r[data-a=l]{transform:translateX(-70px)}.r[data-a=r]{transform:translateX(70px)}.r[data-a=z]{transform:scale(.85)}
+.r[data-a=c]{transform:none;opacity:1;clip-path:inset(0 0 100% 0 round 40px)}
+.r.in{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 40px)}
+section{padding:110px 0}
+h2.t{font-size:clamp(32px,5vw,58px);line-height:1.05;font-weight:800;margin:0}
+.lbl{color:var(--muted);font-size:15px;font-weight:500;margin:0 0 14px}
+.wr{font-size:clamp(28px,4.4vw,52px);line-height:1.15;font-weight:800;margin:0 0 56px;max-width:19em}
+.wr span{opacity:.16;transition:opacity .35s}.wr span.on{opacity:1}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bub{padding:34px 32px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
+.bub b{font-size:clamp(52px,7vw,84px);line-height:1;font-weight:800}
+.bub p{margin:0;font-size:15px}
+.bub.c1{background:#fff;border:1px solid var(--line);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;align-items:center;text-align:center;justify-content:center;gap:6px}
+.bub.c2{background:var(--leaf);border-radius:var(--org)}
+.bub.c3{background:var(--ink);color:#fff;border-radius:44px 44px 120px 44px}
+/* carousel */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:40px}
+.arr{display:flex;gap:10px}.arr button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;cursor:pointer;color:var(--ink);transition:.2s}
+.arr button:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}.arr button:hover{transform:scale(1.08)}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 24px 20px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.ev{flex:0 0 min(300px,78vw);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--org);overflow:hidden;position:relative}
+.ev .ph{height:230px}.ev div.x{padding:20px 24px 26px}
+.ev .dt{position:absolute;left:18px;top:18px;background:#fff;color:var(--ink);border-radius:16px;padding:6px 14px;text-align:center;line-height:1.1;font-weight:800;font-family:"Bricolage Grotesque",sans-serif;font-size:22px}
+.ev .dt small{display:block;font-size:11px;font-weight:600;color:var(--green)}
+.ev h3{margin:0 0 4px;font-size:19px;line-height:1.3}.ev p{margin:0;color:var(--muted);font-size:14px}
+/* kabar */
+.news{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+.feat{grid-row:span 2;border-radius:var(--org);overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+.feat .ph{flex:1;min-height:300px}.feat div.x{padding:24px 28px 30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:14px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--green)}
+.card .ph{height:130px;border-radius:16px;margin-bottom:14px}.card div.x{padding:0 8px 8px}
+time{color:var(--muted);font-size:13px}.news h3{margin:4px 0 0;font-size:18px;line-height:1.35}
+.feat h3{font-size:26px}
+/* marquee */
+.mq{overflow:hidden;padding:8px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq>div{display:flex;gap:14px;width:max-content;animation:mq 46s linear infinite}
+.mq.rev>div{animation-direction:reverse;animation-duration:58px}
+.mq:hover>div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pill{white-space:nowrap;padding:14px 28px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:20px}
+.pill.g{background:var(--green);color:#fff;border-color:var(--green)}
+.mq+.mq{margin-top:14px}
+/* pilar */
+.pil{border-top:2px solid var(--line);padding-top:26px;position:relative}
+.pil::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform 1.2s .2s}
+.pil.in::before{transform:scaleX(1)}
+.pil h3{font-size:30px;margin:0 0 10px}.pil p{color:var(--muted);margin:0}
+/* footer */
+footer{position:relative;background:var(--ink);color:#B7CFC2;margin-top:130px;padding:70px 0 40px}
+footer .edge{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:120px;display:block}
+footer .big{color:#fff;font-size:clamp(38px,7vw,88px);line-height:1;font-weight:800;margin:0 0 32px}
+.fc{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;margin-top:64px;padding-top:28px;border-top:1px solid #1E5540;font-size:14px}
+.fc b{display:block;color:#fff;margin-bottom:8px}.fc a{display:block;padding:2px 0}.fc a:hover{color:#fff}
+@media (max-width:860px){.cols3,.news{grid-template-columns:1fr}.feat{grid-row:auto}.menu a.h{display:none}.fc{grid-template-columns:1fr 1fr}section{padding:76px 0}.g1{display:none}.blob{left:60%;top:26%}}
+@media (prefers-reduced-motion:reduce){.r{opacity:1!important;transform:none!important;clip-path:none!important;transition:none}.ov span,.blob,.sub,.glass{animation:none!important;transform:none;opacity:1}.mq>div,.glass{animation:none}.wr span{opacity:1}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap"><a class="d" href="#" style="font-weight:800;font-size:19px">FKOS Subang</a>
+<div class="menu"><a class="h" href="#kegiatan">Kegiatan</a><a class="h" href="#kabar">Kabar</a><a class="h" href="#sektor">Sektor</a><a class="btn" href="#">Login pengurus</a></div></div></nav>
+
+<header class="hero" id="hero">
+  <h1 class="giant d" aria-label="FKOS"><span class="ov"><span style="--i:0">F</span></span><span class="ov"><span style="--i:1">K</span></span><span class="ov"><span style="--i:2">O</span></span><span class="ov"><span style="--i:3">S</span></span></h1>
+  <div class="blob ph" aria-hidden="true">Foto kegiatan</div>
+  <div class="sub"><b>FORUM KOMUNIKASI OSIS SUBANG</b><span>Pelajar Subang ngahiji. Generasi 9.</span></div>
+  <div class="glass g1"><b>24</b>Sektor sekolah</div>
+  <div class="glass g2"><b>Gen 9</b>Kepengurusan aktif</div>
+  <div class="hills" id="hills"></div>
+</header>
+
+<main>
+<section><div class="wrap">
+  <p class="lbl">Tentang kami</p>
+  <p class="wr d" id="wr">Wadah pelajar Subang untuk belajar memimpin, berorganisasi, dan bergerak bersama lintas sekolah.</p>
+  <div class="cols3">
+    <div class="bub c1 r" data-a="z"><b class="d" data-n="24">0</b><p>Sektor sekolah</p></div>
+    <div class="bub c2 r" data-a="z" style="--d:.15s"><b class="d" data-n="120">0</b><p>Pengurus Generasi 9</p></div>
+    <div class="bub c3 r" data-a="z" style="--d:.3s"><b class="d" data-n="18">0</b><p>Program kerja tahun ini</p></div>
+  </div>
+</div></section>
+
+<section id="kegiatan" style="padding-top:20px"><div class="wrap head"><div><p class="lbl">Agenda</p><h2 class="t d">Kegiatan terdekat</h2></div>
+  <div class="arr"><button id="prev" aria-label="Sebelumnya">&larr;</button><button id="next" aria-label="Berikutnya">&rarr;</button></div></div>
+  <div class="track" id="track">
+    <article class="ev r" data-a="r"><div class="ph">Foto kegiatan</div><div class="dt">18<small>Okt</small></div><div class="x"><h3>Latihan Dasar Kepemimpinan</h3><p>Aula sekretariat</p></div></article>
+    <article class="ev r" data-a="r" style="--d:.1s"><div class="ph b">Foto kegiatan</div><div class="dt">25<small>Okt</small></div><div class="x"><h3>Rapat Koordinasi Sektor</h3><p>Perwakilan seluruh sektor</p></div></article>
+    <article class="ev r" data-a="r" style="--d:.2s"><div class="ph">Foto kegiatan</div><div class="dt">08<small>Nov</small></div><div class="x"><h3>Seminar Public Speaking</h3><p>Terbuka untuk pengurus OSIS</p></div></article>
+    <article class="ev r" data-a="r" style="--d:.3s"><div class="ph b">Foto kegiatan</div><div class="dt">22<small>Nov</small></div><div class="x"><h3>Bakti Sosial Antar Sektor</h3><p>Lokasi diumumkan menyusul</p></div></article>
+  </div>
+</section>
+
+<section id="kabar" style="padding-top:20px"><div class="wrap">
+  <div class="head"><div><p class="lbl">Kabar</p><h2 class="t d">Cerita dari lapangan</h2></div><a class="btn o" href="#">Semua kabar</a></div>
+  <div class="news">
+    <a class="feat r" data-a="l" href="#"><div class="ph">Foto utama</div><div class="x"><time>12 Oktober 2026</time><h3 class="d">Pelantikan Pengurus FKOS Subang Generasi 9</h3></div></a>
+    <a class="card r" href="#"><div class="ph b">Foto</div><div class="x"><time>4 Oktober 2026</time><h3>Kunjungan ke sektor</h3></div></a>
+    <a class="card r" href="#" style="--d:.12s"><div class="ph">Foto</div><div class="x"><time>28 September 2026</time><h3>Program kerja OSIS yang realistis</h3></div></a>
+    <a class="card r" href="#" style="--d:.24s"><div class="ph">Foto</div><div class="x"><time>20 September 2026</time><h3>Kelas terbuka: cara memimpin rapat</h3></div></a>
+    <a class="card r" href="#" style="--d:.36s"><div class="ph b">Foto</div><div class="x"><time>14 September 2026</time><h3>Sosialisasi portal pengurus</h3></div></a>
+  </div>
+</div></section>
+
+<section id="sektor" style="padding:40px 0 20px"><div class="wrap head"><div><p class="lbl">Sektor</p><h2 class="t d">Satu forum, banyak sekolah</h2></div></div>
+  <div class="mq"><div><span class="pill">SMAN 1 Subang</span><span class="pill g">SMAN 2 Subang</span><span class="pill">SMAN 1 Pamanukan</span><span class="pill">SMAN 1 Pagaden</span><span class="pill g">SMKN 1 Subang</span><span class="pill">MAN 1 Subang</span><span class="pill">SMAN 1 Cipeundeuy</span></div></div>
+  <div class="mq rev"><div><span class="pill">SMAN 1 Kalijati</span><span class="pill">SMAN 1 Purwadadi</span><span class="pill g">SMAN 1 Binong</span><span class="pill">SMAN 1 Compreng</span><span class="pill">SMKN 2 Subang</span><span class="pill g">SMAN 1 Cijambe</span><span class="pill">dan lainnya</span></div></div>
+</section>
+
+<section><div class="wrap"><div class="cols3">
+  <div class="pil r"><h3 class="d">Belajar</h3><p>Modul kepemimpinan, panduan persidangan, dan pelatihan berkala untuk pengurus OSIS.</p></div>
+  <div class="pil r" style="--d:.15s"><h3 class="d">Berorganisasi</h3><p>Pendampingan dan evaluasi supaya setiap program kerja berjalan dan tidak berhenti di tengah jalan.</p></div>
+  <div class="pil r" style="--d:.3s"><h3 class="d">Bergerak</h3><p>Kegiatan bersama antar sektor yang berdampak bagi pelajar dan masyarakat Subang.</p></div>
+</div></div></section>
+</main>
+
+<footer><svg class="edge" id="edge" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="wrap"><p class="big d r">Ajak FKOS<br>berkolaborasi.</p>
+<a class="btn" style="background:var(--nanas);color:var(--ink)" href="#">Ajukan kerja sama</a> <a class="btn o" href="#" style="color:#fff">Hubungi sekretariat</a>
+<div class="fc"><div><b class="d" style="font-size:20px">FKOS Subang</b>Forum Komunikasi OSIS Subang, Generasi 9.</div><div><b>Menu</b><a href="#kegiatan">Kegiatan</a><a href="#kabar">Kabar</a><a href="#sektor">Sektor</a></div><div><b>Pengurus</b><a href="#">Login pengurus</a><a href="#">Panduan</a></div><div><b>Kontak</b><a href="#">Instagram</a><a href="#">Sekretariat, Subang</a></div></div>
+<p style="margin:28px 0 0;font-size:13px">© 2026 FKOS Subang</p></div></footer>
+
+<script>
+function hills(el,L,w,h){var o='';L.forEach(function(l){var d='M0 '+h,ln='';
+ for(var x=0;x<=w;x+=20){var y=l.b+Math.sin(x/l.f+l.s)*l.a+Math.sin(x/(l.f/2.4)+l.s*2)*l.a*.5;d+=' L'+x+' '+y.toFixed(1)}
+ o+='<path d="'+d+' L'+w+' '+h+' Z" fill="'+l.c+'"/>';
+ for(var k=1;k<=(l.r||0);k++){var p='';for(var x=0;x<=w;x+=20){var y=l.b+k*l.g+Math.sin(x/l.f+l.s)*l.a+Math.sin(x/(l.f/2.4)+l.s*2)*l.a*.5;p+=(x?' L':'M')+x+' '+y.toFixed(1)}
+  o+='<path d="'+p+'" fill="none" stroke="'+l.l+'" stroke-width="1.4" opacity=".6"/>'}});
+ el.setAttribute('viewBox','0 0 '+w+' '+h);el.innerHTML=o}
+var hs=document.getElementById('hills'),sv=[];
+[[{b:120,a:24,f:190,s:1,c:'#CFE8C8',l:'#A9D3A0',r:6,g:14}],[{b:150,a:28,f:230,s:3,c:'#7FBF8E',l:'#5CA974',r:5,g:15}],[{b:190,a:22,f:160,s:5,c:'#1F7A4D',l:'#3E9868',r:4,g:14}]].forEach(function(L){
+ var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('preserveAspectRatio','none');hills(s,L,1440,300);hs.appendChild(s);sv.push(s)});
+hills(document.getElementById('edge'),[{b:60,a:24,f:200,s:2,c:'#0E3B2A'}],1440,120);
+
+// reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.18});
+document.querySelectorAll('.r,.pil').forEach(function(n){io.observe(n)});
+// count up
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var t=+e.target.dataset.n,s=performance.now();
+ (function f(n){var k=Math.min(1,(n-s)/1400);e.target.textContent=Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(s)})},{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(function(n){co.observe(n)});
+// word reveal
+var wr=document.getElementById('wr');wr.innerHTML=wr.textContent.split(' ').map(function(w){return'<span>'+w+'</span>'}).join(' ');
+var ws=wr.querySelectorAll('span');
+// scroll
+var nav=document.getElementById('nav'),hero=document.getElementById('hero');
+function sc(){var y=scrollY;nav.classList.toggle('s',y>30);
+ if(y<innerHeight*1.2){hero.style.setProperty('--s',y);sv.forEach(function(v,i){v.style.transform='translateY('+(y*(.03+i*.05))+'px)'})}
+ var r=wr.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));
+ ws.forEach(function(w,i){w.classList.toggle('on',i/ws.length<p*1.05)})}
+addEventListener('scroll',sc,{passive:true});sc();
+// carousel
+var tr=document.getElementById('track');
+document.getElementById('next').onclick=function(){tr.scrollBy({left:320,behavior:'smooth'})};
+document.getElementById('prev').onclick=function(){tr.scrollBy({left:-320,behavior:'smooth'})};
+// marquee duplicate
+document.querySelectorAll('.mq>div').forEach(function(d){d.innerHTML+=d.innerHTML});
+</script>
+</body>
+</html>

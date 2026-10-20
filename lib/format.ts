@@ -1,0 +1,5 @@
+const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", ...o })
+export const dayOf = (iso: string) => fmt({ day: "2-digit" }).format(new Date(iso))
+export const monthOf = (iso: string) => fmt({ month: "short" }).format(new Date(iso))
+export const longDate = (iso: string) => fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(iso))
+export const timeOf = (iso: string) => fmt({ hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(iso)).replace(".", ":")

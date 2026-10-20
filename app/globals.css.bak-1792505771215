@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+:root {
+  --forest: #0E3B2A;
+  --kuning: #F2B705;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 800;
+}
