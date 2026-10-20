@@ -3,7 +3,7 @@ import { SAMPLE_AGENDA, SAMPLE_NEWS, TRIMITRA_ROLES } from "@/lib/content"
 
 export type AgendaItem = { id: string; title: string; type: string; starts_at: string; location: string | null }
 export type NewsItem = { slug: string; title: string; excerpt: string | null; published_at: string; cover_url: string | null }
-export type TrimitraPerson = { role: string; name: string | null }
+export type TrimitraPerson = { role: string; name: string | null; school?: string | null }
 export type LandingData = {
   trimitra: TrimitraPerson[]; agenda: AgendaItem[]; agendaSample: boolean
   news: NewsItem[]; newsSample: boolean; sectors: string[]

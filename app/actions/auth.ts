@@ -21,14 +21,10 @@ export async function login(_prev: AuthState, fd: FormData): Promise<AuthState> 
   // Satu instance sb dipakai lagi -> sesi hasil signIn sudah terbaca (RLS aktif).
   const { data: prof } = await sb
     .from("profiles")
-    .select("must_change_password, is_active")
+    .select("must_change_password")
     .eq("id", (await sb.auth.getUser()).data.user!.id)
     .single()
 
-  if (prof && prof.is_active === false) {
-    await sb.auth.signOut()
-    return { error: "Akun belum disetujui pengurus. Hubungi admin." }
-  }
   if (prof?.must_change_password) return redirect("/ubah-password")
   return redirect("/dashboard")
 }
@@ -37,4 +33,12 @@ export async function logout(_fd?: FormData): Promise<void> {
   const sb = await getServerClient()
   await sb.auth.signOut()
   return redirect("/")
+}
+
+export type LoginState = AuthState
+export async function signIn(prev: AuthState, fd: FormData): Promise<AuthState> {
+  return login(prev, fd)
+}
+export async function signOut(fd?: FormData): Promise<void> {
+  return logout(fd)
 }

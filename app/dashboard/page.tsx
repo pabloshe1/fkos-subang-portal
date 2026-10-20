@@ -57,7 +57,7 @@ export default async function DashboardPage() {
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-[#F2B705]">Generasi 9</p>
             <h1 className="mt-1 text-2xl font-extrabold md:text-3xl">Halo, {nama}</h1>
-            <p className="mt-1 text-white/70">{roleLabel}{prof?.sector?.name ? ` · Sektor ${prof.sector.name}` : ""}{prof?.nisn ? ` · NISN ${prof.nisn}` : ""}</p>
+            <p className="mt-1 text-white/70">{roleLabel}{sektorNama(prof?.sector) ? ` · Sektor ${sektorNama(prof?.sector)}` : ""}{prof?.nisn ? ` · NISN ${prof.nisn}` : ""}</p>
           </div>
         </section>
 
@@ -85,4 +85,9 @@ export default async function DashboardPage() {
       </main>
     </div>
   )
+}
+
+function sektorNama(s: unknown): string | undefined {
+  const x = s as any
+  return x?.name ?? x?.[0]?.name
 }
