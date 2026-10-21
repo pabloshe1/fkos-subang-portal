@@ -30,6 +30,13 @@ export default async function AdminPage() {
 
   return (
     <div>
+      <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-[#F2B705]/50 bg-[#FFF8E1] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-semibold text-[#0E3B2A]">Pendaftaran menunggu persetujuan</p>
+          <p className="text-sm text-[#0E3B2A]/70">Acc atau tolak akun pengurus baru yang mendaftar lewat halaman daftar.</p>
+        </div>
+        <Link href="/dashboard/admin/approval" className="rounded-full bg-[#0E3B2A] px-5 py-2 text-sm font-semibold text-white hover:bg-[#0a2d20]">Buka Approval</Link>
+      </div>
       <PageHeader title="Admin POK" description="Manajemen anggota dan departemen organisasi." />
       <div className="grid gap-6 md:grid-cols-2">
         <div className="rounded-xl border border-gray-200 bg-white p-6">

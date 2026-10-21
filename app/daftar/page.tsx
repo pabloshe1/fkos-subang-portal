@@ -1,19 +1,47 @@
-import { GoogleButton } from "@/components/auth/google-button"
+"use client"
 import Link from "next/link"
-import { RegisterForm } from "@/components/auth/register-form"
-import { getServerClient } from "@/lib/supabase/server"
+import { useActionState } from "react"
+import { register, type DaftarState } from "@/app/actions/daftar"
 
-export default async function DaftarPage() {
-  const supabase = await getServerClient()
-  const { data } = await supabase.from("sectors").select("id, name").eq("is_active", true).order("name")
+const init: DaftarState = { message: "" }
+const field = "w-full rounded-xl border border-[#0E3B2A]/20 bg-white px-4 py-3 text-[#0E3B2A] placeholder:text-[#0E3B2A]/40 focus:border-[#0E3B2A] focus:outline-none"
+
+export default function DaftarPage() {
+  const [s, action, pending] = useActionState(register, init)
   return (
-    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6 py-10">
-      <h1 className="font-display text-3xl font-extrabold text-[#0E3B2A]">Daftar FKOS</h1>
-      <p className="mb-6 mt-1 text-sm text-gray-600">Buat akun, lalu tunggu persetujuan admin.</p>
-      <RegisterForm sectors={data ?? []} />
-      <div className="my-5 flex items-center gap-3 text-xs text-gray-400"><span className="h-px flex-1 bg-gray-200" />atau<span className="h-px flex-1 bg-gray-200" /></div>
-      <GoogleButton />
-      <p className="mt-6 text-center text-sm">Sudah punya akun? <Link href="/login" className="font-semibold text-[#1F7A4D] underline">Masuk</Link></p>
+    <main className="grid min-h-screen place-items-center bg-[#E8F1EB] px-4 py-10">
+      <div className="w-full max-w-md">
+        <Link href="/login" className="mb-6 inline-block text-sm font-semibold text-[#0E3B2A] hover:underline">&larr; Kembali ke login</Link>
+        <div className="rounded-3xl bg-white p-8 shadow-xl">
+          <h1 className="text-3xl font-extrabold text-[#0E3B2A]">Daftar Akun Pengurus</h1>
+          <p className="mt-2 text-sm text-[#0E3B2A]/70">Akun baru harus disetujui dulu oleh Super Admin sebelum bisa masuk dashboard.</p>
+          <form action={action} className="mt-6 space-y-4" noValidate>
+            <div>
+              <label className="mb-1 block text-sm font-semibold text-[#0E3B2A]">NISN</label>
+              <input name="nisn" inputMode="numeric" maxLength={10} placeholder="10 digit angka" required className={field} />
+            </div>
+            <div>
+              <label className="mb-1 block text-sm font-semibold text-[#0E3B2A]">Nama lengkap</label>
+              <input name="full_name" placeholder="Nama sesuai struktur pengurus" required className={field} />
+            </div>
+            <div>
+              <label className="mb-1 block text-sm font-semibold text-[#0E3B2A]">Asal sekolah</label>
+              <input name="school" placeholder="Contoh: SMKN 1 Subang" required className={field} />
+            </div>
+            <div>
+              <label className="mb-1 block text-sm font-semibold text-[#0E3B2A]">Password</label>
+              <input name="password" type="password" minLength={6} placeholder="Minimal 6 karakter" required className={field} />
+            </div>
+            {s.message && <p role="alert" className="rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">{s.message}</p>}
+            <button disabled={pending} className="w-full rounded-full bg-[#0E3B2A] px-6 py-3 font-semibold text-white transition hover:bg-[#0a2d20] disabled:opacity-60">
+              {pending ? "Mendaftarkan…" : "Daftar sekarang"}
+            </button>
+          </form>
+          <p className="mt-6 text-xs text-[#0E3B2A]/60">
+            Setelah daftar, akun berstatus <strong>menunggu</strong> sampai disetujui Super Admin (pengurus POK & Trimitra).
+          </p>
+        </div>
+      </div>
     </main>
   )
 }
