@@ -1,15 +1,65 @@
-export default function StrukturPage() {
+import Link from "next/link"
+import { DEPARTMENTS, ORG, TRIMITRA_ROLES } from "@/lib/content"
+import { getStruktur } from "@/lib/struktur"
+import { SiteNav } from "@/components/public/site-nav"
+import { SiteFooter } from "@/components/public/site-footer"
+import { MemberCard } from "@/components/public/member-card"
+
+export const revalidate = 300
+export const metadata = { title: `Struktur Organisasi | ${ORG.short} Subang` }
+
+export default async function StrukturPage() {
+  const s = await getStruktur()
+  const trimitra = s.bph.filter((m) => (TRIMITRA_ROLES as readonly string[]).includes(m.position))
+  const bphRest = s.bph.filter((m) => !trimitra.includes(m))
+
   return (
-    <div className="min-h-screen bg-white py-12 px-4">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold text-green-900 text-center mb-2">Struktur Organisasi</h1>
-        <p className="text-center text-gray-600 mb-12">FKOS Subang Periode 2024/2025</p>
-        
-        <div className="bg-green-900 text-white p-6 rounded-lg text-center">
-          <h2 className="text-xl font-semibold mb-4">Badan Pengurus Harian</h2>
-          <p className="text-yellow-400">Data akan ditampilkan setelah database terisi</p>
+    <div className="lp">
+      <SiteNav active="/struktur" />
+      <header className="sh">
+        <div className="wrap">
+          <p className="lbl">Struktur organisasi</p>
+          <h1 className="t d">Pengurus {ORG.short} Subang{s.sample && <span className="tag">Belum diisi</span>}</h1>
+          <p className="muted">Generasi {ORG.generation} · Periode {ORG.period}</p>
+          <div className="dchips" aria-label="Lompat ke departemen">
+            <a href="#bph" className="dchip" style={{ ["--c" as string]: "#0E3B2A" }}>BPH</a>
+            {DEPARTMENTS.map((d) => (
+              <a key={d.slug} href={`#${d.slug}`} className="dchip" style={{ ["--c" as string]: d.color }}>{d.short}</a>
+            ))}
+          </div>
         </div>
-      </div>
+      </header>
+
+      <main>
+        <section id="bph" className="sblock"><div className="wrap">
+          <div className="band bph">
+            <div><small>Badan Pengurus Harian</small><h2 className="d">Trimitra dan BPH</h2></div>
+          </div>
+          <div className="tri-grid">
+            {trimitra.map((m) => <MemberCard key={m.id} m={m} big />)}
+          </div>
+          {bphRest.length > 0 && <div className="mgrid">{bphRest.map((m) => <MemberCard key={m.id} m={m} />)}</div>}
+        </div></section>
+
+        {DEPARTMENTS.map((d, i) => (
+          <section key={d.slug} id={d.slug} className="sblock"
+            style={{ ["--c" as string]: d.color, ["--t" as string]: d.tint, ["--on" as string]: d.on }}><div className="wrap">
+            <div className="band">
+              <span className="num d">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <small>Departemen {d.short}</small>
+                <h2 className="d">{d.name}</h2>
+                <p>{d.desc}</p>
+              </div>
+              <Link href={`/struktur/${d.slug}`} className="band-go">Halaman departemen <span aria-hidden="true">&rarr;</span></Link>
+            </div>
+            <div className="mgrid">
+              {s.byDept[d.slug].map((m) => <MemberCard key={m.id} m={m} tone={d} />)}
+            </div>
+          </div></section>
+        ))}
+      </main>
+      <SiteFooter />
     </div>
   )
 }

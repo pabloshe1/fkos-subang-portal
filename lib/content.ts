@@ -1,19 +1,26 @@
-// Semua teks statis landing page ada di sini. Bertanda CONTOH/DRAFT = ganti dengan data resmi.
+// Semua teks statis ada di sini. Bertanda CONTOH/DRAFT = ganti dengan data resmi.
 export const ORG = {
   name: "Forum Komunikasi OSIS Subang", short: "FKOS", slogan: "Pelajar Subang Jawara", generation: 9,
+  period: "2024/2025", // DRAFT: samakan dengan periode kepengurusan resmi
   address: "Jl. Arif Rahman Hakim No. 35, Cigadung, Subang", email: "fkosubang@gmail.com",
 } as const
 
+// Link "/#x" tetap jalan dari halaman mana pun (di landing cuma scroll).
 export const NAV = [
-  { label: "Trimitra", href: "#trimitra" }, { label: "Kegiatan", href: "#kegiatan" },
-  { label: "Kabar", href: "#kabar" }, { label: "Sektor", href: "#sektor" },
+  { label: "Trimitra", href: "/#trimitra" }, { label: "Kegiatan", href: "/#kegiatan" },
+  { label: "Kabar", href: "/#kabar" }, { label: "Departemen", href: "/#departemen" },
+  { label: "Struktur", href: "/struktur" },
 ] as const
 
-// DRAFT: angka dari desain v3. Ganti dengan data resmi (sektor otomatis dari tabel `sectors` kalau sudah terisi).
-export const STATS = { sektor: 24, pengurus: 120, proker: 18 } as const
-
-// Trimitra = Ketua Umum, Ketua I, Ketua II. Teks `position` di memberships HARUS persis sama.
+// Trimitra = Ketua Umum, Ketua I, Ketua II. Kolom `position` di tabel struktur HARUS persis sama.
 export const TRIMITRA_ROLES = ["Ketua Umum", "Ketua I", "Ketua II"] as const
+
+// DRAFT: urutan jabatan BPH di halaman struktur. Jabatan lain di database tetap tampil, di urutan belakang.
+export const BPH_ROLES = [
+  ...TRIMITRA_ROLES, "Sekretaris Umum", "Sekretaris I", "Bendahara Umum", "Bendahara I",
+] as const
+// Slot kosong yang tampil di tiap departemen selama database belum terisi.
+export const DEPT_ROLES = ["Kepala Departemen", "Sekretaris Departemen", "Anggota", "Anggota"] as const
 
 export const MANIFESTO =
   "Satu forum yang mempertemukan pengurus OSIS se-Kabupaten Subang untuk belajar, berorganisasi, dan bergerak bersama sebagai Pelajar Subang Jawara."
@@ -24,20 +31,34 @@ export const PILLARS = [
   { t: "Bergerak", d: "Mewujudkan program nyata untuk pelajar Subang." },
 ] as const
 
-// DRAFT: cocokkan dengan AD Pasal 16 sebelum rilis.
+// DRAFT: cocokkan dengan AD Pasal 16. `slug` dipakai di URL /struktur/[slug] dan kolom `department` tabel struktur.
+// `color` = warna identitas departemen, `tint` = latar lembut, `on` = warna teks di atas `color`.
 export const DEPARTMENTS = [
-  { code: "PEND", name: "Pendidikan", desc: "Menumbuhkan budaya belajar, literasi, dan prestasi akademik pelajar." },
-  { code: "POK", name: "Pengembangan Organisasi dan Kaderisasi", desc: "Merawat sistem organisasi dan menyiapkan kader pengurus." },
-  { code: "AGAMA", name: "Agama", desc: "Menguatkan nilai keagamaan dan sikap saling menghargai." },
-  { code: "SOSPOL", name: "Sosial dan Politik", desc: "Melatih kepedulian sosial dan kesadaran berdemokrasi." },
-  { code: "KESBUD", name: "Kesenian dan Kebudayaan", desc: "Menjaga dan menampilkan budaya Subang." },
-  { code: "MINBAK", name: "Pengembangan Minat dan Bakat", desc: "Menyalurkan potensi pelajar di bidang seni, olahraga, dan karya." },
-  { code: "KOMINFO", name: "Informasi dan Komunikasi", desc: "Mengelola publikasi, media, dan sistem digital FKOS." },
-  { code: "KEWIRAUSAHAAN", name: "Kewirausahaan", desc: "Menumbuhkan jiwa wirausaha sejak bangku sekolah." },
-  { code: "DUTA", name: "Management Duta OSIS", desc: "Mengelola duta dan representasi FKOS di berbagai ajang." },
+  { slug: "pendidikan", short: "Pendidikan", name: "Pendidikan", color: "#0E3B2A", tint: "#E8F1EB", on: "#E8F1EB",
+    desc: "Menumbuhkan budaya belajar, literasi, dan prestasi akademik pelajar." },
+  { slug: "pok", short: "POK", name: "Pengembangan Organisasi dan Kaderisasi", color: "#0E3B2A", tint: "#E8F1EB", on: "#E8F1EB",
+    desc: "Merawat sistem organisasi dan menyiapkan kader pengurus." },
+  { slug: "agama", short: "Agama", name: "Agama", color: "#0E3B2A", tint: "#E8F1EB", on: "#E8F1EB",
+    desc: "Menguatkan nilai keagamaan dan sikap saling menghargai." },
+  { slug: "sospol", short: "Sospol", name: "Sosial dan Politik", color: "#0E3B2A", tint: "#E8F1EB", on: "#E8F1EB",
+    desc: "Melatih kepedulian sosial dan kesadaran berdemokrasi." },
+  { slug: "senbud", short: "Senbud", name: "Kesenian dan Kebudayaan", color: "#0E3B2A", tint: "#E8F1EB", on: "#E8F1EB",
+    desc: "Menjaga dan menampilkan budaya Subang." },
+  { slug: "minbak", short: "Minbak", name: "Minat dan Bakat", color: "#0E3B2A", tint: "#E8F1EB", on: "#E8F1EB",
+    desc: "Menyalurkan potensi pelajar di bidang seni, olahraga, dan karya." },
+  { slug: "kominfo", short: "Kominfo", name: "Komunikasi dan Informasi", color: "#0E3B2A", tint: "#E8F1EB", on: "#E8F1EB",
+    desc: "Mengelola publikasi, media, dan sistem digital FKOS." },
+  { slug: "kwu", short: "KWU", name: "Kewirausahaan", color: "#0E3B2A", tint: "#E8F1EB", on: "#0E3B2A",
+    desc: "Menumbuhkan jiwa wirausaha sejak bangku sekolah." },
 ] as const
+export type Department = (typeof DEPARTMENTS)[number]
+export const deptBySlug = (slug: string | null | undefined) => DEPARTMENTS.find((d) => d.slug === slug)
 
-export const SLOGAN_WORDS = ["Pelajar Subang Jawara", "Ngahiji", "Berorganisasi", "Berkarya", "Bergerak Bersama"]
+const ANGKA = ["Nol", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "Delapan", "Sembilan", "Sepuluh", "Sebelas", "Dua belas"]
+export const terbilang = (n: number) => ANGKA[n] ?? String(n)
+
+// DRAFT: angka dari desain v3. Ganti dengan data resmi (sektor otomatis dari tabel `sectors` kalau sudah terisi).
+export const STATS = { sektor: 24, pengurus: 120, proker: 18 } as const
 
 export const MEETING_LABEL: Record<string, string> = {
   mubes: "Mubes", muslub: "Muslub", musda: "Musda", rapim: "Rapim", raker: "Raker", rapimda: "Rapimda",

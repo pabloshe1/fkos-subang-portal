@@ -1,38 +1,35 @@
-"use client"
-import { useActionState } from "react"
-import { login, type AuthState } from "@/app/actions/auth"
+import Link from "next/link"
+import { ORG } from "@/lib/content"
+import { SubangScene } from "@/components/public/subang-scene"
+import { LoginForm } from "./login-form"
 
-const init: AuthState = {}
+export const metadata = { title: `Masuk | ${ORG.short} Subang` }
 
 export default function LoginPage() {
-  const [state, action, pending] = useActionState(login, init)
-  const field =
-    "mt-1 w-full rounded-lg border border-[#0E3B2A]/20 bg-white px-4 py-3 text-[#0E3B2A] outline-none transition focus:border-[#0E3B2A]"
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F7F6F2] px-4">
-      <form action={action} className="w-full max-w-sm space-y-4 rounded-2xl border border-[#0E3B2A]/10 bg-white p-8 shadow-sm">
-        <div className="text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#0E3B2A] text-lg font-black text-[#F2B705]">FK</span>
-          <h1 className="mt-3 text-xl font-bold text-[#0E3B2A]">Masuk Pengurus</h1>
-          <p className="mt-1 text-sm text-[#0E3B2A]/60">Gunakan NISN atau email terdaftar.</p>
+    <main className="lg">
+      <div className="lg-card">
+        <div className="lg-art">
+          <SubangScene className="lg-scene" />
+          <p className="lg-welcome d">Wilujeng Sumping</p>
+          {/* tepi bergelombang panel hijau: vertikal di desktop, horizontal di HP */}
+          <svg className="lg-wave v" viewBox="0 0 120 720" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M120 0 H70 C20 90 96 170 64 270 C36 360 4 420 52 520 C84 590 40 660 58 720 H120Z" />
+          </svg>
+          <svg className="lg-wave h" viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 70 V40 C90 10 170 52 280 34 C400 14 470 52 600 26 V70Z" />
+          </svg>
         </div>
-        <label className="block text-sm font-medium text-[#0E3B2A]">
-          NISN / Email
-          <input name="id" required autoFocus className={field} placeholder="mis. 1234567890" />
-        </label>
-        <label className="block text-sm font-medium text-[#0E3B2A]">
-          Password
-          <input name="password" type="password" required className={field} placeholder="••••••••" />
-        </label>
-        {state.error && <p className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{state.error}</p>}
-        <button
-          disabled={pending}
-          className="w-full rounded-full bg-[#0E3B2A] px-6 py-3 font-semibold text-white transition hover:brightness-125 disabled:opacity-60"
-        >
-          {pending ? "Memeriksa…" : "Masuk"}
-        </button>
-        <p className="text-center text-xs text-[#0E3B2A]/50">Belum punya akun? Pendaftaran dibuka lewat panitia.</p>
-      </form>
+
+        <div className="lg-panel">
+          <Link href="/" className="lg-back">&larr; Kembali ke beranda</Link>
+          <h1 className="d">Halo, Pengurus!<br /><span>Senang kamu kembali :)</span></h1>
+          <p className="lg-sub">Masuk ke dashboard {ORG.short} Subang pakai NISN dan password dari Dewan Pengurus.</p>
+          <LoginForm />
+          <p className="lg-help">Lupa password? Hubungi Departemen Kominfo atau Sekretaris Umum.</p>
+          <p className="lg-foot">{ORG.name} · {ORG.slogan}</p>
+        </div>
+      </div>
     </main>
   )
 }
