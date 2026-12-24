@@ -14,18 +14,26 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   const { data: { user } } = await sb.auth.getUser()
   if (!user) redirect("/login")
 
-  const admin = createAdminClient()
-  const { data: profile } = await admin
+  const { data: profile } = await createAdminClient()
     .from("profiles")
-    .select("full_name, role, username")
+    .select("full_name, nickname, role, role_app, username, avatar_url")
     .eq("id", user.id)
     .maybeSingle()
   if (!profile) redirect("/login")
 
-  const isSuper = profile.role === "super_admin"
-  const isAdmin = ADMIN_ROLES.includes(profile.role)
-  const firstName = profile.full_name?.split(" ")[0] ?? "Pengurus"
-  const initial = profile.full_name?.[0]?.toUpperCase() ?? "U"
+  const roleKey = profile.role_app || profile.role
+  const isSuper = roleKey === "super_admin"
+  const isAdmin = ADMIN_ROLES.includes(roleKey)
+  const shown = profile.nickname || profile.full_name || "Pengurus"
+  const firstName = shown.split(" ")[0]
+  const initial = shown[0]?.toUpperCase() ?? "U"
+  const avatar = profile.avatar_url as string | null
+
+  const Avatar = ({ size }: { size: string }) => (
+    <div className={`flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F2B705] font-bold text-[#0E3B2A]`}>
+      {avatar ? <img src={avatar} alt={shown} className="h-full w-full object-cover" /> : initial}
+    </div>
+  )
 
   return (
     <div className="flex min-h-screen bg-[#F4F7F5] text-[#0E3B2A] dark:bg-[#0A1B12] dark:text-emerald-50">
@@ -45,8 +53,13 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         </div>
 
         <div className="mt-auto rounded-2xl bg-white/10 p-4">
-          <p className="truncate text-sm font-semibold">{profile.full_name}</p>
-          <p className="truncate text-xs text-emerald-100/70">{profile.role} • {profile.username}</p>
+          <div className="flex items-center gap-3">
+            <Avatar size="h-10 w-10" />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold">{shown}</p>
+              <p className="truncate text-xs text-emerald-100/70">{profile.role} • {profile.username}</p>
+            </div>
+          </div>
           <form action={logout} className="mt-3">
             <button className="h-10 w-full rounded-full bg-[#F2B705] text-sm font-bold text-[#0E3B2A] transition hover:brightness-110">
               Keluar
@@ -66,9 +79,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
             </p>
             <div className="ml-auto flex items-center gap-3">
               <ThemeToggle />
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F2B705] font-bold text-[#0E3B2A]">
-                {initial}
-              </div>
+              <Avatar size="h-9 w-9" />
               <form action={logout} className="md:hidden">
                 <button className="rounded-full bg-[#0E3B2A] px-3 py-1.5 text-xs font-semibold text-white">Keluar</button>
               </form>

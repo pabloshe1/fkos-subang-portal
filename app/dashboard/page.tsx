@@ -18,7 +18,8 @@ export default async function DashboardPage() {
   if (!profile) redirect("/login")
 
   const isSuper = profile.role === "super_admin"
-  const initial = profile.full_name?.[0]?.toUpperCase() ?? "U"
+  const shown = profile.nickname || profile.full_name || "Pengurus"
+  const initial = shown[0]?.toUpperCase() ?? "U"
 
   const stats = [
     { label: "Akun Pengurus", value: jumlahAkun ?? 0, icon: Users },
@@ -42,11 +43,11 @@ export default async function DashboardPage() {
         <div className="absolute -bottom-16 right-24 h-40 w-40 rounded-full bg-[#F2B705]/10" />
         <div className="relative flex items-center gap-5">
           <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#F2B705] text-2xl font-black text-[#0E3B2A] md:h-20 md:w-20 md:text-3xl">
-            {initial}
+            {profile.avatar_url ? <img src={profile.avatar_url} alt={shown} className="h-full w-full rounded-2xl object-cover" /> : initial}
           </div>
           <div>
             <p className="text-xs font-bold uppercase tracking-widest text-[#F2B705]">Generasi 9</p>
-            <h1 className="mt-1 text-2xl font-extrabold md:text-3xl">Halo, {profile.full_name}!</h1>
+            <h1 className="mt-1 text-2xl font-extrabold md:text-3xl">Halo, {shown}!</h1>
             <p className="mt-1 text-sm text-emerald-100/80">{profile.role} • ID Akun {profile.username}</p>
           </div>
         </div>
