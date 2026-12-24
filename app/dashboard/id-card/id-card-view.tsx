@@ -15,7 +15,7 @@ export function IdCard({ profile }: { profile: any }) {
         {/* Header strip */}
         <div className="mb-5 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F2B705] font-display text-base font-extrabold text-[#0E3B2A]">FK</div>
+            <img src="/logo-fkos.png" alt="Logo FKOS" className="h-9 w-9 rounded-lg bg-white object-contain p-0.5" />
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#F2B705]">FKOS Subang</p>
               <p className="text-[10px] text-emerald-100/60">Generasi 9 · 2024/2025</p>
