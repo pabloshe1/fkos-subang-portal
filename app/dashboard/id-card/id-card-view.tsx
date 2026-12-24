@@ -18,7 +18,7 @@ export function IdCard({ profile }: { profile: any }) {
             <img src="/logo-fkos.png" alt="Logo FKOS" className="h-9 w-9 rounded-lg bg-white object-contain p-0.5" />
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#F2B705]">FKOS Subang</p>
-              <p className="text-[10px] text-emerald-100/60">Generasi 9 · 2024/2025</p>
+              <p className="text-[10px] text-emerald-100/60">Generasi 9 · 2026/2027</p>
             </div>
           </div>
           <span className="rounded-full bg-[#F2B705]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-[#F2B705]">{deptLabel}</span>
