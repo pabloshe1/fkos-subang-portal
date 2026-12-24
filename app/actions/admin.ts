@@ -43,35 +43,39 @@ export async function createDepartment(fd: FormData): Promise<void> {
   revalidatePath("/dashboard/admin")
 }
 
-export async function createNews(fd: FormData): Promise<void> {
-  if (!(await requireSuperAdmin())) return
-  const data: Record<string, any> = {}
-  for (const [k, v] of fd.entries()) data[k] = String(v)
-  if (!data.title) return
-  if (!data.slug) data.slug = String(data.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
-  if (!data.excerpt && data.content) data.excerpt = String(data.content).slice(0, 150) + "..."
-  if (data.status === "published" && !data.published_at) data.published_at = new Date().toISOString()
+export async function createNews(fd: FormData): Promise<{ ok: boolean; error?: string }> {
+  if (!(await requireSuperAdmin())) return { ok: false, error: "bukan super admin" }
+  try {
+    const data: Record<string, any> = {}
+    for (const [k, v] of fd.entries()) {
+      if (k === "image_urls") continue
+      data[k] = v instanceof File ? "" : String(v)
+    }
+    if (!data.title) return { ok: false, error: "judul kosong" }
+    if (!data.slug) data.slug = String(data.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+    if (!data.excerpt && data.content) data.excerpt = String(data.content).slice(0, 150) + "..."
+    if (data.status === "published" && !data.published_at) data.published_at = new Date().toISOString()
 
-  // PISAHKAN image_urls dari data (bukan kolom news_posts!)
-  const imageUrlsRaw = data.image_urls
-  delete data.image_urls
-  let urls: string[] = []
-  if (imageUrlsRaw) { try { urls = JSON.parse(imageUrlsRaw) } catch { urls = [] } }
+    const raw = fd.get("image_urls")
+    let urls: string[] = []
+    if (raw) { try { urls = JSON.parse(String(raw)) } catch { urls = [] } }
+    if (!Array.isArray(urls)) urls = []
+    if (!data.cover_url && urls.length > 0) data.cover_url = urls[0]
 
-  // Auto-pake foto pertama sbg cover kalau cover_url kosong
-  if (!data.cover_url && urls.length > 0) data.cover_url = urls[0]
+    const { data: newsData, error: newsError } = await serviceClient()
+      .from("news_posts").insert(data).select().single()
+    if (newsError) return { ok: false, error: newsError.message }
 
-  const { data: newsData, error: newsError } = await serviceClient()
-    .from("news_posts").insert(data).select().single()
-  if (newsError) { console.error("createNews error:", newsError.message); return }
+    if (urls.length > 0 && newsData?.id) {
+      const rows = urls.map((url, idx) => ({ news_id: newsData.id, url, sort_order: idx }))
+      const { error: imgError } = await serviceClient().from("news_images").insert(rows)
+      if (imgError) return { ok: false, error: "berita masuk, tapi galeri gagal: " + imgError.message }
+    }
 
-  // Insert galeri ke news_images
-  if (urls.length > 0 && newsData?.id) {
-    const rows = urls.map((url, idx) => ({ news_id: newsData.id, url, sort_order: idx }))
-    const { error: imgError } = await serviceClient().from("news_images").insert(rows)
-    if (imgError) console.error("insert images error:", imgError.message)
+    revalidatePath("/dashboard/berita")
+    revalidatePath("/")
+    return { ok: true }
+  } catch (e: any) {
+    return { ok: false, error: e?.message || "unknown error" }
   }
-
-  revalidatePath("/dashboard/berita")
-  revalidatePath("/")
 }
