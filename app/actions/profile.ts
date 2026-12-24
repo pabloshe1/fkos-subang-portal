@@ -1,40 +1,39 @@
 "use server"
 import { revalidatePath } from "next/cache"
-import { getServerClient } from "@/lib/supabase/server"
 import { createClient } from "@supabase/supabase-js"
-import { redirect } from "next/navigation"
+import { getServerClient } from "@/lib/supabase/server"
 
-export type ProfileState = { message: string; ok?: boolean }
+function serviceClient() {
+  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } })
+}
 
-export async function updateProfile(_prev: ProfileState, fd: FormData): Promise<ProfileState> {
-  const sb = await getServerClient()
-  const { data: { user } } = await sb.auth.getUser()
-  if (!user) redirect("/login")
+export type ProfileState = { ok: boolean; error?: string }
 
-  const fields: Record<string, string | null> = {}
-  for (const key of ["nickname", "school", "phone", "email_contact", "position_title", "department_slug"]) {
-    const v = String(fd.get(key) ?? "").trim()
-    fields[key] = v || null
+export async function updateProfile(fd: FormData): Promise<ProfileState> {
+  try {
+    const sb = await getServerClient()
+    const { data: { user } } = await sb.auth.getUser()
+    if (!user) return { ok: false, error: "Sesi habis, silakan login ulang." }
+
+    const str = (k: string) => String(fd.get(k) ?? "").trim()
+    const row: Record<string, string | null> = {
+      nickname: str("nickname") || null,
+      school: str("school") || null,
+      nisn: str("nisn") || null,
+      phone: str("phone") || null,
+      contact_email: str("contact_email") || null,
+      jabatan: str("jabatan") || null,
+      department: str("department") || null,
+    }
+    const avatar = str("avatar_url")
+    if (avatar) row.avatar_url = avatar
+
+    const { error } = await serviceClient().from("profiles").update(row).eq("id", user.id)
+    if (error) return { ok: false, error: error.message }
+
+    revalidatePath("/dashboard", "layout")
+    return { ok: true }
+  } catch (e: any) {
+    return { ok: false, error: e?.message || "Terjadi kesalahan" }
   }
-
-  // Handle upload avatar
-  const file = fd.get("avatar") as File | null
-  if (file && file.size > 0) {
-    if (file.size > 2 * 1024 * 1024) return { message: "Foto maksimal 2 MB." }
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return { message: "Format harus JPG/PNG/WebP." }
-    const ext = file.name.split(".").pop() || "jpg"
-    const path = `${user.id}/avatar-${Date.now()}.${ext}`
-    const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!)
-    const { error: upErr } = await admin.storage.from("avatars").upload(path, file, { upsert: true })
-    if (upErr) return { message: "Gagal upload foto: " + upErr.message }
-    fields.avatar_url = admin.storage.from("avatars").getPublicUrl(path).data.publicUrl
-  }
-
-  const { error } = await sb.from("profiles").update(fields).eq("id", user.id)
-  if (error) return { message: "Gagal simpan: " + error.message }
-
-  revalidatePath("/dashboard/profile")
-  revalidatePath("/dashboard/id-card")
-  revalidatePath("/dashboard")
-  return { message: "Profil berhasil disimpan!", ok: true }
 }
