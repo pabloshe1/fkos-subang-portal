@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation"
 import styles from "./side-nav.module.css"
 import {
   LayoutDashboard, LifeBuoy, BookOpen, CalendarCheck, CalendarDays,
-  Newspaper, BarChart3, Users, ShieldCheck, type LucideIcon,
+  Newspaper, BarChart3, Users, ShieldCheck, Image as ImageIcon, type LucideIcon,
 } from "lucide-react"
 
 type Item = { href: string; label: string; icon: LucideIcon; need?: "admin" | "super" }
@@ -16,6 +16,7 @@ const ITEMS: Item[] = [
   { href: "/dashboard/presensi", label: "Presensi", icon: CalendarCheck },
   { href: "/dashboard/events", label: "Kegiatan", icon: CalendarDays },
   { href: "/dashboard/berita", label: "Berita", icon: Newspaper },
+  { href: "/dashboard/hero", label: "Foto Hero", icon: ImageIcon, need: "super" },
   { href: "/dashboard/rapor", label: "Rapor", icon: BarChart3, need: "super" },
   { href: "/dashboard/struktur", label: "Struktur", icon: Users },
   { href: "/dashboard/admin", label: "Panel Admin", icon: ShieldCheck, need: "admin" },
