@@ -11,8 +11,8 @@ async function requireSuperAdmin(): Promise<boolean> {
   const sb = await getServerClient()
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return false
-  const { data: profile } = await sb.from("profiles").select("role").eq("id", user.id).single()
-  return profile?.role === "super_admin"
+  const { data: profile } = await sb.from("profiles").select("role, role_app").eq("id", user.id).single()
+  return (profile?.role === "super_admin" || profile?.role_app === "super_admin")
 }
 
 export async function approveUser(fd: FormData): Promise<void> {
@@ -45,55 +45,33 @@ export async function createDepartment(fd: FormData): Promise<void> {
 
 export async function createNews(fd: FormData): Promise<void> {
   if (!(await requireSuperAdmin())) return
-  
   const data: Record<string, any> = {}
   for (const [k, v] of fd.entries()) data[k] = String(v)
-  
   if (!data.title) return
-  
-  // Generate slug otomatis
   if (!data.slug) data.slug = String(data.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
-  
-  // Auto excerpt kalau kosong
   if (!data.excerpt && data.content) data.excerpt = String(data.content).slice(0, 150) + "..."
-  
-  // Set published_at kalau status publish
   if (data.status === "published" && !data.published_at) data.published_at = new Date().toISOString()
-  
-  // Insert berita utama
+
+  // PISAHKAN image_urls dari data (bukan kolom news_posts!)
+  const imageUrlsRaw = data.image_urls
+  delete data.image_urls
+  let urls: string[] = []
+  if (imageUrlsRaw) { try { urls = JSON.parse(imageUrlsRaw) } catch { urls = [] } }
+
+  // Auto-pake foto pertama sbg cover kalau cover_url kosong
+  if (!data.cover_url && urls.length > 0) data.cover_url = urls[0]
+
   const { data: newsData, error: newsError } = await serviceClient()
-    .from("news_posts")
-    .insert(data)
-    .select()
-    .single()
-    
-  if (newsError) {
-    console.error("createNews error:", newsError.message)
-    return
+    .from("news_posts").insert(data).select().single()
+  if (newsError) { console.error("createNews error:", newsError.message); return }
+
+  // Insert galeri ke news_images
+  if (urls.length > 0 && newsData?.id) {
+    const rows = urls.map((url, idx) => ({ news_id: newsData.id, url, sort_order: idx }))
+    const { error: imgError } = await serviceClient().from("news_images").insert(rows)
+    if (imgError) console.error("insert images error:", imgError.message)
   }
-  
-  // Insert galeri gambar kalau ada
-  const imageUrlsRaw = fd.get("image_urls") as string | null
-  if (imageUrlsRaw && newsData?.id) {
-    try {
-      const urls: string[] = JSON.parse(imageUrlsRaw)
-      const imagesToInsert = urls.map((url, idx) => ({
-        news_id: newsData.id,
-        url,
-        sort_order: idx
-      }))
-      
-      if (imagesToInsert.length > 0) {
-        const { error: imgError } = await serviceClient()
-          .from("news_images")
-          .insert(imagesToInsert)
-        if (imgError) console.error("insert images error:", imgError.message)
-      }
-    } catch (e) {
-      console.error("Parse image URLs error:", e)
-    }
-  }
-  
+
   revalidatePath("/dashboard/berita")
   revalidatePath("/")
 }
