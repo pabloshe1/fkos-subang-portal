@@ -1,3 +1,4 @@
+import { ClickableCard } from "./clickable-card"
 import Link from "next/link"
 import type { LandingData } from "@/lib/data"
 import { DEPARTMENTS, MANIFESTO, MEETING_LABEL, ORG, PILLARS, STATS, terbilang } from "@/lib/content"
@@ -74,11 +75,11 @@ export function Landing({ d }: { d: LandingData }) {
             <div className="arr"><button type="button" id="prev" aria-label="Sebelumnya">&larr;</button><button type="button" id="next" aria-label="Berikutnya">&rarr;</button></div></div>
           <div className="track" id="track">
             {d.agenda.map((a, i) => (
-              <article className="ev r" data-a="r" key={a.id} style={{ ["--d" as string]: `${i * 0.1}s` }}>
+              <ClickableCard key={a.id} className="ev-wrap" item={{ title: a.title, kicker: MEETING_LABEL[a.type] ?? a.type, date: longDate(a.starts_at) + " · " + timeOf(a.starts_at) + " WIB", meta: a.location ?? undefined, image: a.cover_url, body: a.description }}><article className="ev r" data-a="r" style={{ ["--d" as string]: `${i * 0.1}s` }}>
                 <div className={`ph${i % 2 ? " b" : ""}`} style={cover(a.cover_url ?? null)}>{a.cover_url ? "" : "Foto kegiatan"}</div>
                 <div className="dt">{dayOf(a.starts_at)}<small>{monthOf(a.starts_at)}</small></div>
                 <div className="x"><h3>{a.title}</h3><p>{MEETING_LABEL[a.type] ?? a.type} · {timeOf(a.starts_at)} WIB{a.location ? ` · ${a.location}` : ""}</p></div>
-              </article>
+              </article></ClickableCard>
             ))}
           </div>
         </section>
@@ -87,20 +88,20 @@ export function Landing({ d }: { d: LandingData }) {
           <div className="head"><div><p className="lbl">Kabar</p><h2 className="t d">Cerita dari lapangan{d.newsSample && <Sample />}</h2></div></div>
           <div className="news">
             {feat && (
-              <Link href={`/kabar/${feat.slug}`}>
+              <ClickableCard className="feat-wrap" item={{ title: feat.title, kicker: "Kabar utama", date: longDate(feat.published_at), image: feat.cover_url, body: feat.excerpt }}>
                 <article className="feat r" data-a="l">
                   <div className="ph" style={cover(feat.cover_url)}>{feat.cover_url ? "" : "Foto utama"}</div>
                   <div className="x"><time>{longDate(feat.published_at)}</time><h3 className="d">{feat.title}</h3></div>
                 </article>
-              </Link>
+              </ClickableCard>
             )}
             {rest.map((n, i) => (
-              <Link href={`/kabar/${n.slug}`} key={n.slug}>
+              <ClickableCard key={n.slug} className="card-wrap" item={{ title: n.title, kicker: "Kabar", date: longDate(n.published_at), image: n.cover_url, body: n.excerpt }}>
                 <article className="card r" style={{ ["--d" as string]: `${i * 0.12}s` }}>
                   <div className={`ph${i % 2 === 0 ? " b" : ""}`} style={cover(n.cover_url)}>{n.cover_url ? "" : "Foto"}</div>
                   <div className="x"><time>{longDate(n.published_at)}</time><h3>{n.title}</h3></div>
                 </article>
-              </Link>
+              </ClickableCard>
             ))}
           </div>
         </div></section>
