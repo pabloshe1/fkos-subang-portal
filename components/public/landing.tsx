@@ -87,16 +87,20 @@ export function Landing({ d }: { d: LandingData }) {
           <div className="head"><div><p className="lbl">Kabar</p><h2 className="t d">Cerita dari lapangan{d.newsSample && <Sample />}</h2></div></div>
           <div className="news">
             {feat && (
-              <article className="feat r" data-a="l">
-                <div className="ph" style={cover(feat.cover_url)}>{feat.cover_url ? "" : "Foto utama"}</div>
-                <div className="x"><time>{longDate(feat.published_at)}</time><h3 className="d">{feat.title}</h3></div>
-              </article>
+              <Link href={`/kabar/${feat.slug}`}>
+                <article className="feat r" data-a="l">
+                  <div className="ph" style={cover(feat.cover_url)}>{feat.cover_url ? "" : "Foto utama"}</div>
+                  <div className="x"><time>{longDate(feat.published_at)}</time><h3 className="d">{feat.title}</h3></div>
+                </article>
+              </Link>
             )}
             {rest.map((n, i) => (
-              <article className="card r" key={n.slug} style={{ ["--d" as string]: `${i * 0.12}s` }}>
-                <div className={`ph${i % 2 === 0 ? " b" : ""}`} style={cover(n.cover_url)}>{n.cover_url ? "" : "Foto"}</div>
-                <div className="x"><time>{longDate(n.published_at)}</time><h3>{n.title}</h3></div>
-              </article>
+              <Link href={`/kabar/${n.slug}`} key={n.slug}>
+                <article className="card r" style={{ ["--d" as string]: `${i * 0.12}s` }}>
+                  <div className={`ph${i % 2 === 0 ? " b" : ""}`} style={cover(n.cover_url)}>{n.cover_url ? "" : "Foto"}</div>
+                  <div className="x"><time>{longDate(n.published_at)}</time><h3>{n.title}</h3></div>
+                </article>
+              </Link>
             ))}
           </div>
         </div></section>
