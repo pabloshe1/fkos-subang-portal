@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation"
 import { useDropzone } from "react-dropzone"
 import { createClient } from "@supabase/supabase-js"
 import { updateProfile } from "@/app/actions/profile"
+import { AvatarCropper } from "@/components/dashboard/avatar-cropper"
 
 const DEPARTEMEN = ["BPH", "Sektor Pusat", "Sektor Selatan", "Sektor Barat", "Sektor Utara", "POK", "Agama", "Sospol", "Minbak", "Kominfo", "KWU", "Pendidikan", "Senbud"]
 
@@ -13,20 +14,25 @@ export function ProfileForm({ profile }: { profile: any }) {
   const [fileName, setFileName] = useState<string | null>(null)
   const [uploading, setUploading] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [cropFile, setCropFile] = useState<File | null>(null)
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
 
-  const onDrop = useCallback(async (files: File[]) => {
+  const onDrop = useCallback((files: File[]) => {
     const file = files[0]
     if (!file) return
     if (file.size > 2 * 1024 * 1024) { setMsg({ ok: false, text: "Foto maksimal 2 MB." }); return }
-    setUploading(true); setMsg(null); setFileName(file.name)
+    setMsg(null); setFileName(file.name); setCropFile(file)
+  }, [])
+
+  const uploadCropped = async (out: File) => {
+    setCropFile(null); setUploading(true)
     const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!)
-    const path = `avatar-${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`
-    const { error } = await sb.storage.from("news-images").upload(path, file, { cacheControl: "3600", upsert: false })
+    const path = `avatar-${Date.now()}.jpg`
+    const { error } = await sb.storage.from("news-images").upload(path, out, { cacheControl: "3600", upsert: false })
     if (error) setMsg({ ok: false, text: "Upload foto gagal: " + error.message })
     else setAvatar(sb.storage.from("news-images").getPublicUrl(path).data.publicUrl)
     setUploading(false)
-  }, [])
+  }
 
   const { getRootProps, getInputProps } = useDropzone({
     onDrop, multiple: false, accept: { "image/*": [".png", ".jpg", ".jpeg", ".webp"] },
@@ -123,6 +129,7 @@ export function ProfileForm({ profile }: { profile: any }) {
       {msg && (
         <p className={`mt-4 text-center text-sm font-medium ${msg.ok ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>{msg.text}</p>
       )}
+      {cropFile && <AvatarCropper file={cropFile} onCancel={() => setCropFile(null)} onDone={uploadCropped} />}
     </form>
   )
 }
