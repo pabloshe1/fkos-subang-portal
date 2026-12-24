@@ -9,3 +9,8 @@ node_modules
 .next
 .env*
 .vercel
+.DS_Store
+*.bak
+*.bak-*
+AGENTS.md
+public/logo-fkos.jpeg
