@@ -49,7 +49,7 @@ export const DEPARTMENTS = [
     desc: "Menyalurkan potensi pelajar di bidang seni, olahraga, dan karya." },
   { slug: "kominfo", short: "Kominfo", name: "Komunikasi dan Informasi", color: "#0E3B2A", tint: "#E8F1EB", on: "#E8F1EB",
     desc: "Mengelola publikasi, media, dan sistem digital FKOS." },
-  { slug: "kwu", short: "KWU", name: "Kewirausahaan", color: "#0E3B2A", tint: "#E8F1EB", on: "#0E3B2A",
+  { slug: "kwu", short: "KWU", name: "Kewirausahaan", color: "#0E3B2A", tint: "#E8F1EB", on: "#E8F1EB",
     desc: "Menumbuhkan jiwa wirausaha sejak bangku sekolah." },
 ] as const
 export type Department = (typeof DEPARTMENTS)[number]
