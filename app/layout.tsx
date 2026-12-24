@@ -1,4 +1,5 @@
 import { ThemeScope } from "@/components/theme-scope"
+import { Analytics } from "@vercel/analytics/next"
 import type { Metadata } from "next"
 import Script from "next/script"
 import { Bricolage_Grotesque, Figtree } from "next/font/google"
@@ -21,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" suppressHydrationWarning className={`${bricolage.variable} ${figtree.variable}`}>
       <body>
-        <Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInit }} /><ThemeScope />{children}</body>
+        <Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInit }} /><ThemeScope />{children}<Analytics /></body>
     </html>
   )
 }
