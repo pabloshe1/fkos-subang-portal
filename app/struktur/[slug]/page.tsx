@@ -24,7 +24,9 @@ export default async function DepartemenPage({ params }: Props) {
   if (!d) notFound()
   const s = await getStruktur()
   const members = s.byDept[d.slug]
-  const [head, ...rest] = members
+  // Ketua departemen dicari dari jabatan (bukan urutan array), sisanya jadi anggota
+  const head = members.find((m) => /ketua/i.test(m.position ?? "")) ?? members[0]
+  const rest = members.filter((m) => m !== head)
   const idx = DEPARTMENTS.findIndex((x) => x.slug === d.slug)
 
   return (
