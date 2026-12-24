@@ -6,6 +6,7 @@ import { Bricolage_Grotesque, Figtree } from "next/font/google"
 import "./globals.css"
 import "./landing.css"
 import "./hero-fix.css"
+import "./hero-gradient.css"
 import "./login.css"
 import { ORG } from "@/lib/content"
 
