@@ -22,7 +22,7 @@ export default async function BeritaPage({ searchParams }: { searchParams: Promi
 
   return (
     <div>
-      <PageHeader title="Berita & Pengumuman" description="Informasi terbaru dari FKOS Subang." />
+      <PageHeader title="Berita & Pengumuman" description="Informasi terbaru dari FKOS." />
       {isAdmin && <BeritaForm key={editData?.id || "new"} initialData={editData} />}
 
       <div className="grid gap-4 md:grid-cols-2">

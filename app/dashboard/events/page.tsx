@@ -16,7 +16,7 @@ export default async function EventsPage() {
 
   return (
     <div>
-      <PageHeader title="Daftar Kegiatan" description="Event dan agenda organisasi FKOS Subang." />
+      <PageHeader title="Daftar Kegiatan" description="Event dan agenda organisasi FKOS." />
       {isAdmin && (
         <div className="mb-6 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#143422] p-6 dark:border-zinc-800 dark:bg-zinc-900">
           <h2 className="mb-4 font-bold text-[#0E3B2A] dark:text-zinc-100">Buat Event Baru</h2>

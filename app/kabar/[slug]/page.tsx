@@ -22,9 +22,9 @@ async function getPost(slug: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const post = await getPost(slug)
-  if (!post) return { title: "Berita tidak ditemukan | FKOS Subang" }
+  if (!post) return { title: "Berita tidak ditemukan | FKOS" }
   return {
-    title: `${post.title} | FKOS Subang`,
+    title: `${post.title} | FKOS`,
     description: post.excerpt || String(post.content || "").slice(0, 150),
   }
 }

@@ -40,10 +40,10 @@ export default async function DashboardLayout({ children }: { children: ReactNod
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto bg-[#0E3B2A] p-5 text-white md:flex">
         <Link href="/dashboard" className="flex items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1">
-            <img src="/logo-fkos.png" alt="FKOS Subang" className="h-full w-full object-contain" />
+            <img src="/logo-fkos.png" alt="FKOS" className="h-full w-full object-contain" />
           </div>
           <div className="min-w-0 leading-tight">
-            <p className="truncate font-extrabold">FKOS Subang</p>
+            <p className="truncate font-extrabold">FKOS</p>
             <p className="text-xs text-emerald-100/70">Generasi 9</p>
           </div>
         </Link>
@@ -72,7 +72,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
         <header className="sticky top-0 z-30 border-b border-[#0E3B2A]/10 bg-white/90 backdrop-blur dark:border-white/10 dark:bg-[#0A1B12]/90">
           <div className="flex items-center gap-3 px-4 py-3 md:px-8">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-0.5 md:hidden">
-              <img src="/logo-fkos.png" alt="FKOS Subang" className="h-full w-full object-contain" />
+              <img src="/logo-fkos.png" alt="FKOS" className="h-full w-full object-contain" />
             </div>
             <p className="hidden text-sm text-gray-500 md:block dark:text-emerald-100/70">
               Selamat datang kembali, <span className="font-semibold text-[#0E3B2A] dark:text-emerald-50">{firstName}</span>

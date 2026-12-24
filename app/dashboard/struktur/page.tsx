@@ -50,7 +50,7 @@ export default async function StrukturDashboardPage() {
       <div>
         <h1 className="text-2xl font-extrabold text-[#0E3B2A] dark:text-emerald-50">Struktur Pengurus</h1>
         <p className="text-sm text-gray-500 dark:text-emerald-100/70">
-          Susunan FKOS Subang Generasi 9 · {total} pengurus
+          Susunan FKOS Generasi 9 · {total} pengurus
         </p>
       </div>
 

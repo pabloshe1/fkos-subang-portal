@@ -3,7 +3,7 @@ import { QRCodeSVG } from "qrcode.react"
 
 export function IdCard({ profile }: { profile: any }) {
   const displayName = profile?.nickname || profile?.full_name || "Pengurus"
-  const deptLabel = profile?.department_slug?.toUpperCase() || "FKOS SUBANG"
+  const deptLabel = profile?.department_slug?.toUpperCase() || "FKOS"
   const position = profile?.position_title || "Pengurus"
   const school = profile?.school || "-"
   const nisn = profile?.nisn || "-"
@@ -17,7 +17,7 @@ export function IdCard({ profile }: { profile: any }) {
           <div className="flex items-center gap-2">
             <img src="/logo-fkos.png" alt="Logo FKOS" className="h-9 w-9 rounded-lg bg-white object-contain p-0.5" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#F2B705]">FKOS Subang</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#F2B705]">FKOS</p>
               <p className="text-[10px] text-emerald-100/60">Generasi 9 · 2026/2027</p>
             </div>
           </div>

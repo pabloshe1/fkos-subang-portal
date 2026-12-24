@@ -36,7 +36,7 @@ export function Navbar({ profile }: { profile: any }) {
       <div className="flex h-16 items-center px-4 md:px-6">
         <Link href="/dashboard" className="mr-8 flex items-center gap-2 text-xl font-bold text-[#0E3B2A] dark:text-zinc-100">
           <Logo />
-          <span className="hidden md:inline">FKOS Subang</span>
+          <span className="hidden md:inline">FKOS</span>
         </Link>
 
         <nav className="hidden flex-1 items-center gap-1 overflow-x-auto text-sm font-medium md:flex">
