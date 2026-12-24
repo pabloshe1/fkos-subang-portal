@@ -17,6 +17,7 @@ const ITEMS: Item[] = [
   { href: "/dashboard/events", label: "Kegiatan", icon: CalendarDays },
   { href: "/dashboard/berita", label: "Berita", icon: Newspaper },
   { href: "/dashboard/hero", label: "Foto Hero", icon: ImageIcon, need: "super" },
+  { href: "/dashboard/agenda", label: "Agenda Landing", icon: CalendarDays, need: "super" },
   { href: "/dashboard/rapor", label: "Rapor", icon: BarChart3, need: "super" },
   { href: "/dashboard/struktur", label: "Struktur", icon: Users },
   { href: "/dashboard/admin", label: "Panel Admin", icon: ShieldCheck, need: "admin" },

@@ -75,7 +75,7 @@ export function Landing({ d }: { d: LandingData }) {
           <div className="track" id="track">
             {d.agenda.map((a, i) => (
               <article className="ev r" data-a="r" key={a.id} style={{ ["--d" as string]: `${i * 0.1}s` }}>
-                <div className={`ph${i % 2 ? " b" : ""}`}>Foto kegiatan</div>
+                <div className={`ph${i % 2 ? " b" : ""}`} style={cover(a.cover_url ?? null)}>{a.cover_url ? "" : "Foto kegiatan"}</div>
                 <div className="dt">{dayOf(a.starts_at)}<small>{monthOf(a.starts_at)}</small></div>
                 <div className="x"><h3>{a.title}</h3><p>{MEETING_LABEL[a.type] ?? a.type} · {timeOf(a.starts_at)} WIB{a.location ? ` · ${a.location}` : ""}</p></div>
               </article>
