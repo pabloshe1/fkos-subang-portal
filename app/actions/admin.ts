@@ -15,7 +15,6 @@ async function requireSuperAdmin(): Promise<boolean> {
   return (profile?.role === "super_admin" || profile?.role_app === "super_admin")
 }
 
-// ... (keep approveUser, rejectUser, createDepartment as is) ...
 export async function approveUser(fd: FormData): Promise<void> {
   if (!(await requireSuperAdmin())) return
   const userId = String(fd.get("userId") ?? "")
@@ -44,6 +43,13 @@ export async function createDepartment(fd: FormData): Promise<void> {
   revalidatePath("/dashboard/admin")
 }
 
+function parseUrls(fd: FormData): string[] {
+  const raw = fd.get("image_urls")
+  let urls: string[] = []
+  if (raw) { try { urls = JSON.parse(String(raw)) } catch { urls = [] } }
+  return Array.isArray(urls) ? urls : []
+}
+
 export async function createNews(fd: FormData): Promise<{ ok: boolean; error?: string }> {
   if (!(await requireSuperAdmin())) return { ok: false, error: "bukan super admin" }
   try {
@@ -56,18 +62,12 @@ export async function createNews(fd: FormData): Promise<{ ok: boolean; error?: s
     if (!data.slug) data.slug = String(data.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
     if (!data.excerpt && data.content) data.excerpt = String(data.content).slice(0, 150) + "..."
     if (data.status === "published" && !data.published_at) data.published_at = new Date().toISOString()
-    
-    // Handle boolean is_featured
     data.is_featured = data.is_featured === "on" || data.is_featured === "true"
 
-    const raw = fd.get("image_urls")
-    let urls: string[] = []
-    if (raw) { try { urls = JSON.parse(String(raw)) } catch { urls = [] } }
-    if (!Array.isArray(urls)) urls = []
+    const urls = parseUrls(fd)
     if (!data.cover_url && urls.length > 0) data.cover_url = urls[0]
 
-    const { data: newsData, error: newsError } = await serviceClient()
-      .from("news_posts").insert(data).select().single()
+    const { data: newsData, error: newsError } = await serviceClient().from("news_posts").insert(data).select().single()
     if (newsError) return { ok: false, error: newsError.message }
 
     if (urls.length > 0 && newsData?.id) {
@@ -95,31 +95,37 @@ export async function updateNews(fd: FormData): Promise<{ ok: boolean; error?: s
       if (k === "image_urls" || k === "news_id") continue
       data[k] = v instanceof File ? "" : String(v)
     }
-    
-    // Handle boolean
     data.is_featured = data.is_featured === "on" || data.is_featured === "true"
-    
-    // Jika cover_url kosong tapi ada galeri, pakai foto pertama
-    const raw = fd.get("image_urls")
-    let urls: string[] = []
-    if (raw) { try { urls = JSON.parse(String(raw)) } catch { urls = [] } }
-    if (!Array.isArray(urls)) urls = []
+
+    const urls = parseUrls(fd)
     if (!data.cover_url && urls.length > 0) data.cover_url = urls[0]
 
-    const { error: updateError } = await serviceClient()
-      .from("news_posts").update(data).eq("id", id)
+    const { error: updateError } = await serviceClient().from("news_posts").update(data).eq("id", id)
     if (updateError) return { ok: false, error: updateError.message }
 
-    // Handle Galeri: Jika ada URL baru dikirim, ganti semua gambar lama dengan yang baru
+    // Sinkronkan galeri: selalu sesuai imageUrls yang dikirim (bisa nambah, ngurangin, atau hapus semua)
+    await serviceClient().from("news_images").delete().eq("news_id", id)
     if (urls.length > 0) {
-      // Hapus gambar lama
-      await serviceClient().from("news_images").delete().eq("news_id", id)
-      // Insert gambar baru
       const rows = urls.map((url, idx) => ({ news_id: id, url, sort_order: idx }))
       const { error: imgError } = await serviceClient().from("news_images").insert(rows)
-      if (imgError) console.error("Update images error:", imgError.message)
+      if (imgError) return { ok: false, error: "berita update, tapi galeri gagal: " + imgError.message }
     }
 
+    revalidatePath("/dashboard/berita")
+    revalidatePath("/")
+    return { ok: true }
+  } catch (e: any) {
+    return { ok: false, error: e?.message || "unknown error" }
+  }
+}
+
+export async function deleteNews(id: string): Promise<{ ok: boolean; error?: string }> {
+  if (!(await requireSuperAdmin())) return { ok: false, error: "bukan super admin" }
+  if (!id) return { ok: false, error: "id kosong" }
+  try {
+    await serviceClient().from("news_images").delete().eq("news_id", id)
+    const { error } = await serviceClient().from("news_posts").delete().eq("id", id)
+    if (error) return { ok: false, error: error.message }
     revalidatePath("/dashboard/berita")
     revalidatePath("/")
     return { ok: true }
