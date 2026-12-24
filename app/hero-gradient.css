@@ -1,6 +1,8 @@
-/* Huruf FKOS di hero: gradasi halus, dua warna hijau */
+/* Huruf FKOS di hero: gradasi diagonal, kontras halus */
 .lp .hero .giant .ov > span {
-  background: linear-gradient(180deg, #0E3B2A 0%, #2E8A5C 100%);
+  background-image: linear-gradient(115deg, #0E3B2A 0%, #0E3B2A 38%, #5FB586 62%, #A8DDB8 100%);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
