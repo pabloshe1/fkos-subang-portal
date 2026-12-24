@@ -83,3 +83,19 @@
   border: 1px solid #8CC9A3 !important;
   padding: 5px !important;
 }
+
+/* HP: burger tetap terlihat, brand tidak mendorong tombol keluar layar */
+@media (max-width: 900px) {
+  .lp nav .brand-text small { display: none; }
+  .lp nav .brand-text b { font-size: 17px; }
+  .lp nav .brand { gap: 8px !important; }
+  .lp nav .brand img,
+  .lp nav .brand > svg,
+  .lp nav .brand > div:first-child { height: 36px !important; width: 36px !important; }
+  .lp nav .btn.sm { padding: 8px 14px !important; font-size: 13px !important; }
+  .lp nav .burger { display: flex !important; flex-shrink: 0; }
+  .lp nav .wrap { gap: 8px; }
+}
+@media (max-width: 380px) {
+  .lp nav .btn.sm { display: none !important; }
+}
