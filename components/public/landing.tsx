@@ -30,7 +30,7 @@ export function Landing({ d }: { d: LandingData }) {
         <h1 className="giant d" aria-label={ORG.short}>
           {ORG.short.split("").map((c, i) => <span className="ov" key={i} aria-hidden="true"><span style={{ ["--i" as string]: i }}>{c}</span></span>)}
         </h1>
-        <div className="blob ph" aria-hidden="true">Foto kegiatan</div>
+        <div className="blob ph" aria-hidden="true" style={d.heroPhoto ? { backgroundImage: `url(${d.heroPhoto})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>{d.heroPhoto ? "" : "Foto kegiatan"}</div>
         <div className="sub"><b>{ORG.name.toUpperCase()}</b><span>{ORG.slogan}. Generasi {ORG.generation}.</span></div>
         <div className="glass g1"><b>{nSektor}</b>Sektor sekolah</div>
         <div className="glass g2"><b>Gen {ORG.generation}</b>Kepengurusan aktif</div>
