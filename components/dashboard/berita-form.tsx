@@ -6,6 +6,13 @@ import { NewsImageUploader } from "@/components/dashboard/news-image-uploader"
 import { PenLine, X } from "lucide-react"
 import Link from "next/link"
 
+
+function toLocalInput(iso?: string | null) {
+  if (!iso) return ""
+  const d = new Date(new Date(iso).getTime() + 7 * 3600e3)
+  return d.toISOString().slice(0, 16)
+}
+
 export function BeritaForm({ initialData }: { initialData?: any }) {
   const router = useRouter()
   const [imageUrls, setImageUrls] = useState<string[]>([])
@@ -101,6 +108,7 @@ export function BeritaForm({ initialData }: { initialData?: any }) {
         <input type="hidden" name="image_urls" value={JSON.stringify(imageUrls)} />
         
         <div className="flex gap-3 items-center flex-wrap">
+          <div><label className="mb-1 block text-xs font-medium text-gray-600 dark:text-zinc-400">Tanggal kegiatan (WIB)</label><input type="datetime-local" name="published_at" defaultValue={toLocalInput(initialData?.published_at)} className="rounded-lg border border-gray-300 px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-zinc-100" /></div>
           <select name="status" defaultValue={initialData?.status || "draft"} className="rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#F2B705] focus:outline-none dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-zinc-100">
             <option value="draft">Draft</option>
             <option value="published">Publish</option>

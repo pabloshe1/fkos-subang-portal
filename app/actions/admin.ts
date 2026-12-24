@@ -43,6 +43,13 @@ export async function createDepartment(fd: FormData): Promise<void> {
   revalidatePath("/dashboard/admin")
 }
 
+
+function tglWib(s: string): string | null {
+  if (!s) return null
+  const x = s.length === 16 ? s + ":00" : s
+  return new Date(x + "+07:00").toISOString()
+}
+
 function parseUrls(fd: FormData): string[] {
   const raw = fd.get("image_urls")
   let urls: string[] = []
@@ -61,7 +68,9 @@ export async function createNews(fd: FormData): Promise<{ ok: boolean; error?: s
     if (!data.title) return { ok: false, error: "judul kosong" }
     if (!data.slug) data.slug = String(data.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
     if (!data.excerpt && data.content) data.excerpt = String(data.content).slice(0, 150) + "..."
-    if (data.status === "published" && !data.published_at) data.published_at = new Date().toISOString()
+    const tglKegiatan = tglWib(String(fd.get("published_at") ?? ""))
+    if (tglKegiatan) data.published_at = tglKegiatan
+    else if (data.status === "published" && !data.published_at) data.published_at = new Date().toISOString()
     data.is_featured = data.is_featured === "on" || data.is_featured === "true"
 
     const urls = parseUrls(fd)
@@ -96,6 +105,10 @@ export async function updateNews(fd: FormData): Promise<{ ok: boolean; error?: s
       data[k] = v instanceof File ? "" : String(v)
     }
     data.is_featured = data.is_featured === "on" || data.is_featured === "true"
+
+    const tglEdit = tglWib(String(fd.get("published_at") ?? ""))
+    if (tglEdit) data.published_at = tglEdit
+    else delete data.published_at
 
     const urls = parseUrls(fd)
     if (!data.cover_url && urls.length > 0) data.cover_url = urls[0]

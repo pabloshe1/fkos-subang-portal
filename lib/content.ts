@@ -2,7 +2,8 @@
 export const ORG = {
   name: "Forum Komunikasi OSIS Subang", short: "FKOS", slogan: "Pelajar Subang Jawara", generation: 9,
   period: "2024/2025", // DRAFT: samakan dengan periode kepengurusan resmi
-  address: "Jl. Arif Rahman Hakim No. 35, Cigadung, Subang", email: "fkosubang@gmail.com",
+  address: "Jl. Arif Rahman Hakim No. 35, Cigadung, Subang", email: "fkostore@gmail.com",
+  instagram: "https://www.instagram.com/fkosubang/",
 } as const
 
 // Link "/#x" tetap jalan dari halaman mana pun (di landing cuma scroll).

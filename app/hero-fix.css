@@ -40,3 +40,16 @@
     border-radius: 22px !important;
   }
 }
+
+/* Foto utuh di semua ukuran: rasio dipertahankan, tidak ada crop */
+.lp .hero .blob.ph,
+.lp .hero .blob.ph {
+  background-size: contain !important;
+  background-color: #fff;
+}
+@media (max-width: 900px) {
+  .lp .hero .blob.ph { aspect-ratio: 4 / 3 !important; width: min(360px, 86vw) !important; }
+}
+@media (max-width: 560px) {
+  .lp .hero .blob.ph { aspect-ratio: 4 / 3 !important; width: min(300px, 88vw) !important; border-radius: 20px !important; }
+}
