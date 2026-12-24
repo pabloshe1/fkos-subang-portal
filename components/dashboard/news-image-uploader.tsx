@@ -1,7 +1,8 @@
 "use client"
-import { useCallback, useState } from "react"
+import { useCallback, useState, useEffect } from "react"
 import { useDropzone } from "react-dropzone"
 import { Upload, X } from "lucide-react"
+import { createClient } from "@supabase/supabase-js"
 
 type UploadedImage = { file: File; url: string; id: string }
 
@@ -9,42 +10,62 @@ export function NewsImageUploader({ onImagesChange }: { onImagesChange: (urls: s
   const [images, setImages] = useState<UploadedImage[]>([])
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [supabase, setSupabase] = useState<any>(null)
+
+  // Initialize Supabase client with session
+  useEffect(() => {
+    const initClient = async () => {
+      const sb = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL!,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        {
+          auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+          }
+        }
+      )
+      
+      // Get current session
+      const { data: { session } } = await sb.auth.getSession()
+      if (session) {
+        sb.auth.setSession(session)
+      }
+      
+      setSupabase(sb)
+    }
+    
+    initClient()
+  }, [])
 
   const uploadToSupabase = async (file: File): Promise<string | null> => {
-    try {
-      const { createClient } = await import("@supabase/supabase-js")
-      
-      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-      const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-      
-      if (!supabaseUrl || !supabaseAnonKey) {
-        throw new Error("Missing Supabase environment variables")
-      }
-      
-      const sb = createClient(supabaseUrl, supabaseAnonKey)
-      
-      const fileName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`
-      const { data, error } = await sb.storage
-        .from("news-images")
-        .upload(fileName, file, { cacheControl: "3600", upsert: false })
-      
-      if (error) {
-        console.error("Supabase storage error:", error)
-        throw new Error(error.message)
-      }
-      
-      const { data: publicUrlData } = sb.storage
-        .from("news-images")
-        .getPublicUrl(data.path)
-      
-      return publicUrlData.publicUrl
-    } catch (e: any) {
-      console.error("Upload failed:", e)
-      throw e
+    if (!supabase) {
+      throw new Error("Supabase client not initialized")
     }
+
+    const fileName = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "_")}`
+    const { data, error } = await supabase.storage
+      .from("news-images")
+      .upload(fileName, file, { cacheControl: "3600", upsert: false })
+    
+    if (error) {
+      console.error("Supabase storage error:", error)
+      throw new Error(error.message)
+    }
+    
+    const { data: publicUrlData } = supabase.storage
+      .from("news-images")
+      .getPublicUrl(data.path)
+    
+    return publicUrlData.publicUrl
   }
 
   const onDrop = useCallback(async (acceptedFiles: File[]) => {
+    if (!supabase) {
+      setError("Supabase client belum siap. Refresh halaman dan coba lagi.")
+      return
+    }
+
     setUploading(true)
     setError(null)
     
@@ -70,7 +91,7 @@ export function NewsImageUploader({ onImagesChange }: { onImagesChange: (urls: s
     setImages(updated)
     onImagesChange(updated.map(img => img.url))
     setUploading(false)
-  }, [images, onImagesChange])
+  }, [images, onImagesChange, supabase])
 
   const removeImage = (id: string) => {
     const updated = images.filter(img => img.id !== id)
