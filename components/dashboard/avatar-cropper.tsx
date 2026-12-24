@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react"
 const SIZE = 280   // area preview lingkaran (px)
 const OUT = 512    // ukuran hasil akhir (px)
 
-// Mengembalikan File hasil crop persegi 512x512
 export function AvatarCropper({ file, onCancel, onDone }: {
   file: File
   onCancel: () => void
@@ -23,7 +22,7 @@ export function AvatarCropper({ file, onCancel, onDone }: {
     return () => URL.revokeObjectURL(url)
   }, [file])
 
-  // skala dasar: sisi terpendek foto pas dengan area preview
+  // skala: sisi terpendek foto pas dengan area preview, lalu dikali zoom
   const base = img ? SIZE / Math.min(img.width, img.height) : 1
   const scale = base * zoom
   const maxX = img ? Math.max(0, (img.width * scale - SIZE) / 2) : 0
@@ -32,6 +31,18 @@ export function AvatarCropper({ file, onCancel, onDone }: {
     x: Math.min(maxX, Math.max(-maxX, x)),
     y: Math.min(maxY, Math.max(-maxY, y)),
   })
+
+  const onZoom = (z: number) => {
+    setZoom(z)
+    if (!img) return
+    const s = base * z
+    const mx = Math.max(0, (img.width * s - SIZE) / 2)
+    const my = Math.max(0, (img.height * s - SIZE) / 2)
+    setPos((p) => ({
+      x: Math.min(mx, Math.max(-mx, p.x)),
+      y: Math.min(my, Math.max(-my, p.y)),
+    }))
+  }
 
   const onDown = (e: React.PointerEvent) => {
     drag.current = { sx: e.clientX, sy: e.clientY, ox: pos.x, oy: pos.y }
@@ -46,13 +57,13 @@ export function AvatarCropper({ file, onCancel, onDone }: {
 
   const save = () => {
     if (!img) return
+    // pojok kiri-atas area lingkaran dalam koordinat gambar asli
+    const sx = img.width / 2 - (SIZE / 2 + pos.x) / scale
+    const sy = img.height / 2 - (SIZE / 2 + pos.y) / scale
+    const side = SIZE / scale
     const canvas = document.createElement("canvas")
     canvas.width = OUT; canvas.height = OUT
     const ctx = canvas.getContext("2d")!
-    // titik kiri-atas area preview dalam koordinat gambar asli
-    const sx = (img.width / 2) - (SIZE / 2 - pos.x) / scale - (SIZE / 2) / scale + SIZE / 2 / scale
-    const sy = (img.height / 2) - (SIZE / 2 - pos.y) / scale - (SIZE / 2) / scale + SIZE / 2 / scale
-    const side = SIZE / scale
     ctx.drawImage(img, sx, sy, side, side, 0, 0, OUT, OUT)
     canvas.toBlob((blob) => {
       if (!blob) return
@@ -78,7 +89,7 @@ export function AvatarCropper({ file, onCancel, onDone }: {
         </div>
         <label className="mt-5 block text-xs font-medium text-gray-600 dark:text-zinc-400">Perbesar</label>
         <input type="range" min={1} max={3} step={0.01} value={zoom}
-          onChange={(e) => { const z = Number(e.target.value); setZoom(z); setPos((p) => p) }}
+          onChange={(e) => onZoom(Number(e.target.value))}
           className="w-full accent-[#0E3B2A]" />
         <div className="mt-5 flex gap-2">
           <button type="button" onClick={onCancel} className="flex-1 rounded-full border border-gray-300 py-2 text-sm font-semibold text-gray-700 dark:border-zinc-700 dark:text-zinc-300">Batal</button>
