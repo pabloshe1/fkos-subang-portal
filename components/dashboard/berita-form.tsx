@@ -42,7 +42,8 @@ export function BeritaForm({ initialData }: { initialData?: any }) {
     e.preventDefault()
     if (submitting) return
     
-    const fd = new FormData(e.currentTarget)
+    const formEl = e.currentTarget
+    const fd = new FormData(formEl)
     const urls = urlsRef.current
     if (urls.length === 0) {
       if (!confirm("Belum ada foto yang berhasil diupload. Lanjut simpan tanpa galeri?")) return
@@ -59,7 +60,7 @@ export function BeritaForm({ initialData }: { initialData?: any }) {
       if (res?.ok) {
         setMsg({ type: "ok", text: isEditing ? "✅ Berita berhasil diupdate." : "✅ Berita tersimpan & tayang." })
         if (!isEditing) {
-          e.currentTarget.reset()
+          formEl.reset()
           handleImagesChange([])
         }
         router.refresh()
