@@ -100,47 +100,47 @@
   .lp nav .btn.sm { display: none !important; }
 }
 
-/* Teks hero: gradasi bergerak + garis sapu + fade-in */
-.lp .hero .sub b {
-  display: inline-block;
-  background: linear-gradient(90deg, #0E3B2A 0%, #1F7A4D 35%, #F2B705 50%, #1F7A4D 65%, #0E3B2A 100%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  animation: fkos-shimmer 4s linear infinite, fkos-rise .9s ease-out both;
-  position: relative;
-  padding-bottom: 6px;
-}
-.lp .hero .sub b::after {
-  content: "";
-  position: absolute;
-  left: 0; bottom: 0;
-  height: 3px; width: 100%;
-  background: #F2B705;
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: fkos-sweep 1.2s .6s ease-out forwards;
-  border-radius: 3px;
-}
-.lp .hero .sub span {
-  display: inline-block;
-  animation: fkos-rise .9s .3s ease-out both;
-}
 
-@keyframes fkos-shimmer {
-  0% { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
+/* Hero teks: pill, judul, deskripsi, tombol */
+.lp .hero .sub {
+  position: relative !important; inset: auto !important; transform: none !important;
+  display: flex !important; flex-direction: column; align-items: center; gap: 16px;
+  max-width: 720px; margin: 28px auto 0; padding: 0 20px; text-align: center;
 }
-@keyframes fkos-rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
+.lp .hero .hero-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+  border-radius: 999px; background: #fff; border: 1px solid #CFEFD9;
+  box-shadow: 0 4px 14px rgba(14, 59, 42, .08);
+  font-size: 13px; font-weight: 600; color: #0E3B2A;
+  animation: fkos-rise .7s ease-out both;
 }
-@keyframes fkos-sweep {
-  to { transform: scaleX(1); }
+.lp .hero .hero-pill i {
+  width: 8px; height: 8px; border-radius: 50%; background: #1F7A4D;
+  box-shadow: 0 0 0 4px rgba(31, 122, 77, .18);
 }
+.lp .hero .hero-title {
+  font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.15;
+  color: #0E3B2A; margin: 0; letter-spacing: -0.01em;
+  animation: fkos-rise .7s .1s ease-out both;
+}
+.lp .hero .hero-title em { font-style: normal; color: #1F7A4D; }
+.lp .hero .hero-desc {
+  font-size: clamp(15px, 1.6vw, 17px); color: #4B5B53; line-height: 1.6;
+  margin: 0; max-width: 560px;
+  animation: fkos-rise .7s .2s ease-out both;
+}
+.lp .hero .hero-cta {
+  display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 4px;
+  animation: fkos-rise .7s .3s ease-out both;
+}
+.lp .hero .hero-cta a {
+  padding: 12px 22px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.lp .hero .hero-cta a:hover { transform: translateY(-2px); }
+.lp .hero .hero-cta .p { background: #1F7A4D; color: #fff; box-shadow: 0 10px 24px -10px rgba(31, 122, 77, .6); }
+.lp .hero .hero-cta .s { background: #fff; color: #0E3B2A; border: 1.5px solid #0E3B2A; }
+@keyframes fkos-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .lp .hero .sub b, .lp .hero .sub span, .lp .hero .sub b::after { animation: none !important; }
-  .lp .hero .sub b::after { transform: scaleX(1); }
+  .lp .hero .hero-pill, .lp .hero .hero-title, .lp .hero .hero-desc, .lp .hero .hero-cta { animation: none !important; }
 }
