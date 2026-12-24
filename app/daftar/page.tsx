@@ -26,7 +26,7 @@ export default function DaftarPage() {
             </div>
             <div>
               <label className="mb-1 block text-sm font-semibold text-[#0E3B2A]">Asal sekolah</label>
-              <input name="school" placeholder="Contoh: SMK-IT ASSYIFA BOARDING SCHOOL SUBANG" required className={field} />
+              <input name="school" placeholder="Contoh: SMK-IT ASSYIFA" required className={field} />
             </div>
             <div>
               <label className="mb-1 block text-sm font-semibold text-[#0E3B2A]">Password</label>
