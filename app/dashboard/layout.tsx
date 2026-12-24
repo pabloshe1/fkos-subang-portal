@@ -39,7 +39,9 @@ export default async function DashboardLayout({ children }: { children: ReactNod
     <div className="flex min-h-screen bg-[#F4F7F5] text-[#0E3B2A] dark:bg-[#0A1B12] dark:text-emerald-50">
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col overflow-y-auto bg-[#0E3B2A] p-5 text-white md:flex">
         <Link href="/dashboard" className="flex items-center gap-3">
-          <img src="/logo-fkos.png" alt="FKOS Subang" className="h-12 w-12 shrink-0 object-contain mix-blend-multiply" />
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1">
+            <img src="/logo-fkos.png" alt="FKOS Subang" className="h-full w-full object-contain" />
+          </div>
           <div className="min-w-0 leading-tight">
             <p className="truncate font-extrabold">FKOS Subang</p>
             <p className="text-xs text-emerald-100/70">Generasi 9</p>
