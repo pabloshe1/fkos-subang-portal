@@ -1,0 +1,47 @@
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(236, 253, 245, 0.8);
+  transition: transform 0.15s, background-color 0.3s, color 0.3s;
+}
+.item:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.item:active { transform: scale(0.95); }
+
+.active, .active:hover {
+  --tab: #F4F7F5;
+  z-index: 1;
+  margin-right: -20px;
+  border-radius: 999px 0 0 999px;
+  background: var(--tab);
+  color: #0E3B2A;
+}
+:global(.dark) .active { --tab: #0A1B12; color: #ecfdf5; }
+
+.active::before, .active::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+.active::before { top: -20px; background: radial-gradient(circle at 0 0, transparent 20px, var(--tab) 20.5px); }
+.active::after { bottom: -20px; background: radial-gradient(circle at 0 100%, transparent 20px, var(--tab) 20.5px); }
+
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+}
+.active .icon { background: #0E3B2A; color: #fff; }
