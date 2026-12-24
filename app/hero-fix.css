@@ -99,3 +99,48 @@
 @media (max-width: 380px) {
   .lp nav .btn.sm { display: none !important; }
 }
+
+/* Teks hero: gradasi bergerak + garis sapu + fade-in */
+.lp .hero .sub b {
+  display: inline-block;
+  background: linear-gradient(90deg, #0E3B2A 0%, #1F7A4D 35%, #F2B705 50%, #1F7A4D 65%, #0E3B2A 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: fkos-shimmer 4s linear infinite, fkos-rise .9s ease-out both;
+  position: relative;
+  padding-bottom: 6px;
+}
+.lp .hero .sub b::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  height: 3px; width: 100%;
+  background: #F2B705;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: fkos-sweep 1.2s .6s ease-out forwards;
+  border-radius: 3px;
+}
+.lp .hero .sub span {
+  display: inline-block;
+  animation: fkos-rise .9s .3s ease-out both;
+}
+
+@keyframes fkos-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+@keyframes fkos-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fkos-sweep {
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp .hero .sub b, .lp .hero .sub span, .lp .hero .sub b::after { animation: none !important; }
+  .lp .hero .sub b::after { transform: scaleX(1); }
+}
