@@ -107,7 +107,7 @@ export function Landing({ d }: { d: LandingData }) {
         </div></section>
 
         <section id="departemen" className="tight"><div className="wrap">
-          <div className="head"><div><p className="lbl">Departemen</p><h2 className="t d">{terbilang(DEPARTMENTS.length)} ladang kerja</h2></div></div>
+          <div className="head"><div><p className="lbl">Departemen</p><h2 className="t d">Delapan departemen FKOS</h2></div></div>
           <div className="dep">
             {DEPARTMENTS.map((x, i) => (
               <Link href={`/struktur/${x.slug}`} className="dcard r" key={x.slug}
