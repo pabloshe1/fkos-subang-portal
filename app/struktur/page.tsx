@@ -21,8 +21,9 @@ export default async function StrukturPage() {
           <p className="lbl">Struktur organisasi</p>
           <h1 className="t d">Pengurus {ORG.short} Subang{s.sample && <span className="tag">Belum diisi</span>}</h1>
           <p className="muted">Generasi {ORG.generation} · Periode {ORG.period}</p>
-          <div className="dchips" aria-label="Lompat ke departemen">
+          <div className="dchips" aria-label="Lompat ke bagian">
             <a href="#bph" className="dchip" style={{ ["--c" as string]: "#0E3B2A" }}>BPH</a>
+            <a href="#sektor" className="dchip" style={{ ["--c" as string]: "#0E3B2A" }}>Sektor</a>
             {DEPARTMENTS.map((d) => (
               <a key={d.slug} href={`#${d.slug}`} className="dchip" style={{ ["--c" as string]: d.color }}>{d.short}</a>
             ))}
@@ -33,12 +34,26 @@ export default async function StrukturPage() {
       <main>
         <section id="bph" className="sblock"><div className="wrap">
           <div className="band bph">
-            <div><small>Badan Pengurus Harian</small><h2 className="d">Trimitra dan BPH</h2></div>
+            <div><small>Pimpinan</small><h2 className="d">Trimitra</h2></div>
           </div>
           <div className="tri-grid">
             {trimitra.map((m) => <MemberCard key={m.id} m={m} big />)}
           </div>
-          {bphRest.length > 0 && <div className="mgrid">{bphRest.map((m) => <MemberCard key={m.id} m={m} />)}</div>}
+          {bphRest.length > 0 && (
+            <>
+              <div className="band bph" style={{ marginTop: 40 }}>
+                <div><small>Badan Pengurus Harian</small><h2 className="d">Pengurus Harian</h2></div>
+              </div>
+              <div className="mgrid">{bphRest.map((m) => <MemberCard key={m.id} m={m} />)}</div>
+            </>
+          )}
+        </div></section>
+
+        <section id="sektor" className="sblock"><div className="wrap">
+          <div className="band bph" style={{ borderTop: "4px solid #F2B705" }}>
+            <div><small>Koordinator Sektor</small><h2 className="d">Empat Sektor Subang</h2></div>
+          </div>
+          <div className="mgrid">{s.sektor.map((m) => <MemberCard key={m.id} m={m} />)}</div>
         </div></section>
 
         {DEPARTMENTS.map((d, i) => (
