@@ -13,17 +13,17 @@ export default async function HelpdeskPage() {
       <PageHeader title="Helpdesk" description="Ajukan kendala, pertanyaan, atau laporan teknis kepengurusan." />
       <div className="grid gap-6 lg:grid-cols-5">
         <div className="lg:col-span-2">
-          <div className="rounded-xl border border-gray-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#143422] p-6 dark:border-zinc-800 dark:bg-zinc-900">
             <h2 className="mb-4 font-bold text-[#0E3B2A] dark:text-zinc-100">Buat Tiket Baru</h2>
             <TicketForm />
           </div>
         </div>
         <div className="lg:col-span-3">
-          <div className="rounded-xl border border-gray-200 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-            <div className="flex items-center gap-2 border-b border-gray-100 p-5 dark:border-zinc-800">
+          <div className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+            <div className="flex items-center gap-2 border-b border-gray-100 dark:border-white/10 p-5 dark:border-zinc-800">
               <Inbox className="h-5 w-5 text-[#0E3B2A] dark:text-zinc-100" />
               <h2 className="font-bold text-[#0E3B2A] dark:text-zinc-100">Tiket Saya</h2>
-              <span className="ml-auto rounded-full bg-gray-100 px-2.5 py-1 text-xs text-gray-600 dark:bg-zinc-800 dark:text-zinc-400">{tickets?.length || 0} tiket</span>
+              <span className="ml-auto rounded-full bg-gray-100 dark:bg-white/10 dark:bg-white/5 px-2.5 py-1 text-xs text-gray-600 dark:bg-zinc-800 dark:text-zinc-400 border border-white/10">{tickets?.length || 0} tiket</span>
             </div>
             <div className="divide-y divide-gray-100 dark:divide-zinc-800">
               {tickets && tickets.length > 0 ? tickets.map((t: any) => (
@@ -33,7 +33,7 @@ export default async function HelpdeskPage() {
                       <h3 className="font-semibold text-[#0E3B2A] dark:text-zinc-100">{t.title}</h3>
                       <p className="mt-1 text-sm text-gray-600 dark:text-zinc-400">{t.description}</p>
                     </div>
-                    <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${t.status === 'open' ? 'bg-yellow-50 text-yellow-700 dark:bg-yellow-500/10 dark:text-yellow-400' : 'bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400'}`}>
+                    <span className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${t.status === 'open' ? 'bg-yellow-50 dark:bg-yellow-950/40 text-yellow-700 dark:bg-yellow-500/10 dark:text-yellow-400' : 'bg-green-50 dark:bg-green-950/40 text-green-700 dark:bg-green-500/10 dark:text-green-400'}`}>
                       {t.status}
                     </span>
                   </div>

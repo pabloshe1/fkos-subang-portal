@@ -22,9 +22,9 @@ export default async function PresensiPage() {
         {events && events.length > 0 ? events.map((e: any) => {
           const hasAttended = attendedEventIds.includes(e.id)
           return (
-            <div key={e.id} className="flex flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+            <div key={e.id} className="flex flex-col rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#143422] p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
               <div className="mb-3 flex items-center justify-between">
-                <span className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${e.status === 'upcoming' ? 'bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400' : e.status === 'ongoing' ? 'bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-400' : 'bg-gray-100 text-gray-600 dark:bg-zinc-800 dark:text-zinc-400'}`}>{e.status}</span>
+                <span className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${e.status === 'upcoming' ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400' : e.status === 'ongoing' ? 'bg-green-50 dark:bg-green-950/40 text-green-700 dark:bg-green-500/10 dark:text-green-400' : 'bg-gray-100 dark:bg-white/10 dark:bg-white/5 text-gray-600 dark:bg-zinc-800 dark:text-zinc-400'}`}>{e.status}</span>
                 {hasAttended && <CheckCircle2 className="h-5 w-5 text-green-600 dark:text-green-400" />}
               </div>
               <h3 className="text-lg font-bold text-[#0E3B2A] dark:text-zinc-100">{e.title}</h3>
@@ -35,14 +35,14 @@ export default async function PresensiPage() {
               </div>
               <div className="flex-grow"></div>
               {hasAttended ? (
-                <div className="mt-4 w-full rounded-lg bg-green-50 py-2 text-center text-sm font-semibold text-green-700 dark:bg-green-500/10 dark:text-green-400">Presensi tercatat</div>
+                <div className="mt-4 w-full rounded-lg bg-green-50 dark:bg-green-950/40 py-2 text-center text-sm font-semibold text-green-700 dark:bg-green-500/10 dark:text-green-400 border border-white/10">Presensi tercatat</div>
               ) : (
                 <ScanCard event={e} />
               )}
             </div>
           )
         }) : (
-          <div className="col-span-full rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center dark:border-zinc-700 dark:bg-zinc-900">
+          <div className="col-span-full rounded-xl border border-dashed border-gray-300 bg-white dark:bg-[#143422] p-10 text-center dark:border-zinc-700 dark:bg-zinc-900">
             <CalendarX2 className="mx-auto h-10 w-10 text-gray-300 dark:text-zinc-600" />
             <p className="mt-3 text-sm text-gray-500 dark:text-zinc-400">Belum ada agenda kegiatan.</p>
           </div>

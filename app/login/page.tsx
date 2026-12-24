@@ -24,10 +24,10 @@ export default function LoginPage() {
         <div className="lg-panel">
           <Link href="/" className="lg-back">&larr; Kembali ke beranda</Link>
           <h1 className="d">Halo, Pengurus!<br /><span>Senang kamu kembali :)</span></h1>
-          <p className="lg-sub">Masuk ke dashboard {ORG.short} Subang pakai NISN dan password dari Dewan Pengurus.</p>
+          <p className="lg-sub">Masuk ke dashboard {ORG.short} Subang pakai NISN dan password dari Departement POK.</p>
           <LoginForm />
           <p className="mt-4 text-sm text-white/70">Belum punya akun? <Link href="/daftar" className="font-semibold text-[#F2B705] underline underline-offset-4 hover:text-white">Daftar di sini</Link></p>
-          <p className="lg-help">Lupa password? Hubungi Departemen Kominfo atau Sekretaris Umum.</p>
+          <p className="lg-help">Lupa password? Hubungi Departement POK.</p>
           <p className="lg-foot">{ORG.name} · {ORG.slogan}</p>
         </div>
       </div>

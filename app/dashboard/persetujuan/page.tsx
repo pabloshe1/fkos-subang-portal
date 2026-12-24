@@ -19,7 +19,7 @@ export default async function PersetujuanPage() {
         <p className="text-sm text-gray-500 dark:text-zinc-400">{rows.length} menunggu keputusan.</p>
       </div>
       {rows.length === 0 && <p className="text-gray-500 dark:text-zinc-400">Tidak ada pendaftar baru.</p>}
-      <ul className="divide-y divide-gray-200 rounded-xl border border-gray-200 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
+      <ul className="divide-y divide-gray-200 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:divide-zinc-800 dark:border-zinc-800 dark:bg-zinc-900">
         {rows.map((r) => (
           <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
             <div>
@@ -28,12 +28,12 @@ export default async function PersetujuanPage() {
             </div>
             <form action={decide} className="flex items-center gap-2">
               <input type="hidden" name="id" value={r.id} />
-              <select name="role" defaultValue="pengurus" className="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
+              <select name="role" defaultValue="pengurus" className="rounded-lg border border-gray-300 bg-white dark:bg-[#143422] px-2 py-1.5 text-sm dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100">
                 <option value="pengurus">Pengurus</option><option value="anggota">Anggota</option>
                 <option value="koordinator">Koordinator</option><option value="dewan">Dewan</option>
               </select>
-              <button name="decision" value="approve" className="rounded-lg bg-[#0E3B2A] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#1F7A4D]">Setujui</button>
-              <button name="decision" value="reject" className="rounded-lg border border-red-300 px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50 dark:hover:bg-red-500/10">Tolak</button>
+              <button name="decision" value="approve" className="rounded-lg bg-[#0E3B2A] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#1F7A4D] border border-white/10">Setujui</button>
+              <button name="decision" value="reject" className="rounded-lg border border-red-300 px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-red-50 dark:hover:bg-red-500/10 dark:border-white/10">Tolak</button>
             </form>
           </li>
         ))}

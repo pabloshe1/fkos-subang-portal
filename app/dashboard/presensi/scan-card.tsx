@@ -17,7 +17,7 @@ export function ScanCard({ event }: { event: any }) {
 
   if (success) {
     return (
-      <div className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-green-50 py-2 text-sm font-semibold text-green-700 dark:bg-green-500/10 dark:text-green-400">
+      <div className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-green-50 dark:bg-green-950/40 py-2 text-sm font-semibold text-green-700 dark:bg-green-500/10 dark:text-green-400 border border-white/10">
         <CheckCircle2 className="h-4 w-4" /> Presensi tercatat
       </div>
     )
@@ -33,7 +33,7 @@ export function ScanCard({ event }: { event: any }) {
           {success ? <CheckCircle2 className="h-3.5 w-3.5" /> : <AlertCircle className="h-3.5 w-3.5" />} {message}
         </p>
       )}
-      <button className="w-full rounded-lg bg-[#0E3B2A] py-2 text-sm font-semibold text-white transition hover:bg-[#0a2d20] dark:bg-[#F2B705] dark:text-[#0E3B2A] dark:hover:brightness-110">Kirim Presensi</button>
+      <button className="w-full rounded-lg bg-[#0E3B2A] py-2 text-sm font-semibold text-white transition hover:bg-[#0a2d20] dark:bg-[#F2B705] dark:text-[#0E3B2A] dark:hover:brightness-110 border border-white/10">Kirim Presensi</button>
     </form>
   )
 }

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { NAV, ORG } from "@/lib/content"
+import { Logo } from "./logo"
 
 // Navbar semua halaman publik. Jadi solid saat discroll, punya menu lipat di HP.
 export function SiteNav({ active }: { active?: string }) {
@@ -22,8 +23,9 @@ export function SiteNav({ active }: { active?: string }) {
   return (
     <nav className={`${solid || open ? "s" : ""}${open ? " open" : ""}`}>
       <div className="wrap">
-        <Link className="brand d" href="/" onClick={() => setOpen(false)}>
-          <span className="mark" aria-hidden="true">F</span>{ORG.short} Subang
+        <Link className="brand d flex items-center gap-2.5" href="/" onClick={() => setOpen(false)}>
+          <Logo />
+          <span>{ORG.short} Subang</span>
         </Link>
         <div className="menu">
           {NAV.map((n) => (

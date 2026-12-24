@@ -18,3 +18,61 @@
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body { margin: 0; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ===== BASE DARK MODE FKOS ===== */
+.dark body, .dark main { color: #E8F6EE !important; }
+.dark input, .dark textarea, .dark select { color: #E8F6EE; background-color: #143422; border-color: rgba(255,255,255,.16); }
+.dark input::placeholder, .dark textarea::placeholder { color: rgba(232,246,238,.4); }
+.dark table th { color: rgba(232,246,238,.7); }
+
+/* ===== FOREST-NIGHT v3 ===== */
+.dark html, .dark body { background-color:#0A1B12 !important; color:#DCEFE3; }
+.dark body { background-image:radial-gradient(1100px 520px at 12% -8%, #143422 0%, rgba(20,52,34,0) 62%) !important; }
+.dark .bg-kertas, .dark .bg-cream, .dark .bg-paper, .dark .bg-susu, .dark .bg-putih { background-color:#143422 !important; }
+.dark .text-tinta, .dark .text-ink, .dark .text-forest, .dark .text-forest-950, .dark .text-forest-900 { color:#E8F6EE !important; }
+.dark .border-kertas, .dark .border-cream, .dark .border-paper { border-color:rgba(255,255,255,.12) !important; }
+.dark :is(main,section,article,aside,nav,header,footer) { color:#DCEFE3; }
+.dark :is(p,span,li,label,td,th,strong,b,em,h1,h2,h3,h4,h5,h6,dt,dd,figcaption) { color:inherit; }
+.dark table th { color:rgba(232,246,238,.65) !important; }
+.dark table td { color:#DCEFE3; }
+.dark input, .dark textarea, .dark select { color:#E8F6EE !important; background-color:#0E2A1B !important; border-color:rgba(255,255,255,.16) !important; }
+.dark input::placeholder, .dark textarea::placeholder { color:rgba(232,246,238,.4) !important; }
+.dark hr { border-color:rgba(255,255,255,.1) !important; }
+.dark .shadow-sm, .dark .shadow, .dark .shadow-md, .dark .shadow-lg { box-shadow:0 1px 0 rgba(255,255,255,.04), 0 8px 24px rgba(0,0,0,.45) !important; }
+
+/* === FIX LAYOUT SEKTOR === */
+#sektor .mq {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 20px 0 !important;
+}
+
+#sektor .mq > div {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  max-width: 1000px !important;
+  margin: 0 auto !important;
+}
+
+#sektor .pill {
+  min-width: 120px !important;
+  padding: 12px 24px !important;
+  border-radius: 9999px !important;
+  font-weight: 600 !important;
+  transition: all 0.2s ease !important;
+  border: 2px solid rgba(14, 59, 42, 0.1) !important;
+}
+
+#sektor .pill.g {
+  background: linear-gradient(135deg, #0E3B2A 0%, #1F7A4D 100%) !important;
+  color: white !important;
+  border-color: transparent !important;
+}
+
+#sektor .pill:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}

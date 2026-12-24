@@ -35,6 +35,8 @@ function House({ x, y, s = 1, roof = "#E2553B" }: { x: number; y: number; s?: nu
   )
 }
 
+
+
 export function SubangScene({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustrasi lanskap Subang: Gunung Tangkuban Parahu, kebun teh, sawah, dan nanas madu">
@@ -58,6 +60,7 @@ export function SubangScene({ className }: { className?: string }) {
       <rect width="600" height="720" fill="url(#sky)" />
       <circle cx="470" cy="250" r="120" fill="url(#sun)" />
       <circle cx="470" cy="250" r="34" fill="#FFF0A8" opacity=".9" />
+{/* Logo FKOS Watermark di Tengah Langit */}
 
       <g fill="#FFFFFF" opacity=".75">
         <ellipse cx="90" cy="96" rx="70" ry="20" />

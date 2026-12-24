@@ -10,9 +10,14 @@ export function LoginForm() {
   return (
     <form action={action} className="lg-form">
       <label className="lg-field">
-        <span>NISN</span>
-        <input name="nisn" placeholder="10 digit angka" inputMode="numeric" pattern="\d{10}" maxLength={10}
-          autoComplete="username" required aria-invalid={s.message ? true : undefined} />
+        <span>ID Akun</span>
+        <input 
+          name="username" 
+          placeholder="Contoh: 01-KETUM" 
+          autoComplete="username" 
+          required 
+          aria-invalid={s.message ? true : undefined} 
+        />
       </label>
       <label className="lg-field">
         <span>Password</span>

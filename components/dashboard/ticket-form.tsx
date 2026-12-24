@@ -39,7 +39,7 @@ export function TicketForm() {
       {state.success && (
         <p className="flex items-center gap-2 text-sm text-green-700 dark:text-green-400"><CheckCircle2 className="h-4 w-4 shrink-0" /> Tiket berhasil dibuat.</p>
       )}
-      <button disabled={pending} className="w-full rounded-lg bg-[#0E3B2A] py-2.5 text-sm font-semibold text-white transition hover:bg-[#0a2d20] disabled:opacity-60 dark:bg-[#F2B705] dark:text-[#0E3B2A] dark:hover:brightness-110">
+      <button disabled={pending} className="w-full rounded-lg bg-[#0E3B2A] py-2.5 text-sm font-semibold text-white transition hover:bg-[#0a2d20] disabled:opacity-60 dark:bg-[#F2B705] dark:text-[#0E3B2A] dark:hover:brightness-110 border border-white/10">
         {pending ? "Mengirim..." : "Kirim Tiket"}
       </button>
     </form>

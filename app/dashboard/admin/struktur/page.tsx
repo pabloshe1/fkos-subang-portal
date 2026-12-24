@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/dashboard/page-header"
 import { Shield, MapPin, Users, GraduationCap } from "lucide-react"
 
 const roleStyle: Record<string, string> = {
-  ketua_umum: "bg-[#F2B705]/15 text-[#F2B705]",
+  ketua_umum: "bg-[#F2B705]/15 text-[#F2B705] dark:text-emerald-50",
   bph: "bg-purple-500/10 text-purple-400",
   koordinator: "bg-blue-500/10 text-blue-400",
   pok: "bg-green-500/10 text-green-400",
@@ -14,7 +14,7 @@ const roleStyle: Record<string, string> = {
 
 function PersonCard({ p }: { p: any }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
+    <div className="rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#143422] p-4 dark:border-zinc-800 dark:bg-zinc-900">
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="font-semibold text-[#0E3B2A] dark:text-zinc-100">{p.full_name}</p>
@@ -42,18 +42,18 @@ export default async function StrukturPage() {
     <div>
       <PageHeader title="Struktur Gen 9" description="Susunan pengurus harian, koordinator sektor, dan departemen FKOS Generasi 9." />
 
-      <div className="mb-6 flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-4 text-sm text-gray-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-        <Users className="h-5 w-5 text-[#F2B705]" />
+      <div className="mb-6 flex items-center gap-3 rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-[#143422] p-4 text-sm text-gray-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+        <Users className="h-5 w-5 text-[#F2B705] dark:text-emerald-50" />
         <p>Total <span className="font-bold text-[#0E3B2A] dark:text-zinc-100">{roster?.length || 0}</span> pengurus tercatat. Roster ini menjadi sumber data pembuatan akun massal setelah NISN terkumpul.</p>
       </div>
 
       <section className="mb-8">
-        <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-[#0E3B2A] dark:text-zinc-100"><Shield className="h-5 w-5 text-[#F2B705]" /> Pengurus Harian</h2>
+        <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-[#0E3B2A] dark:text-zinc-100"><Shield className="h-5 w-5 text-[#F2B705] dark:text-emerald-50" /> Pengurus Harian</h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">{bph.map((p: any) => <PersonCard key={p.id} p={p} />)}</div>
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-[#0E3B2A] dark:text-zinc-100"><MapPin className="h-5 w-5 text-[#F2B705]" /> Koordinator Sektor</h2>
+        <h2 className="mb-4 flex items-center gap-2 text-lg font-bold text-[#0E3B2A] dark:text-zinc-100"><MapPin className="h-5 w-5 text-[#F2B705] dark:text-emerald-50" /> Koordinator Sektor</h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">{sektor.map((p: any) => <PersonCard key={p.id} p={p} />)}</div>
       </section>
 

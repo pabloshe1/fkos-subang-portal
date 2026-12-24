@@ -1,4 +1,6 @@
+import { ThemeScope } from "@/components/theme-scope"
 import type { Metadata } from "next"
+import Script from "next/script"
 import { Bricolage_Grotesque, Figtree } from "next/font/google"
 import "./globals.css"
 import "./landing.css"
@@ -13,10 +15,13 @@ export const metadata: Metadata = {
   description: `${ORG.name}: forum pengurus OSIS se-Kabupaten Subang.`,
 }
 
+const themeInit = "(function(){try{var t=localStorage.getItem(\"fkos-theme\");var d=location.pathname.indexOf('/dashboard')===0&&(t?t===\"dark\":window.matchMedia(\"(prefers-color-scheme: dark)\").matches);document.documentElement.classList.toggle(\"dark\",d);}catch(e){}})();"
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" suppressHydrationWarning className={`${bricolage.variable} ${figtree.variable}`}>
-      <body>{children}</body>
+      <body>
+        <Script id="theme-init" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: themeInit }} /><ThemeScope />{children}</body>
     </html>
   )
 }

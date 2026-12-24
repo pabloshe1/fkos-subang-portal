@@ -50,9 +50,9 @@ export function AuroraBackground() {
       <button
         onClick={toggle}
         title={enabled ? "Matikan efek aurora" : "Nyalakan efek aurora"}
-        className="fixed bottom-6 right-6 z-50 rounded-full bg-white/80 p-3 shadow-lg backdrop-blur transition hover:bg-white dark:bg-zinc-800/80 dark:hover:bg-zinc-800"
+        className="fixed bottom-6 right-6 z-50 rounded-full bg-white/80 dark:bg-white/5 p-3 shadow-lg backdrop-blur transition hover:bg-white dark:bg-zinc-800/80 dark:hover:bg-zinc-800 border border-white/10"
       >
-        <Palette className={`h-5 w-5 transition ${enabled ? "text-[#F2B705]" : "text-gray-400"}`} />
+        <Palette className={`h-5 w-5 transition ${enabled ? "text-[#F2B705] dark:text-emerald-50" : "text-gray-400"}`} />
       </button>
     </>
   )

@@ -58,7 +58,7 @@ const ANGKA = ["Nol", "Satu", "Dua", "Tiga", "Empat", "Lima", "Enam", "Tujuh", "
 export const terbilang = (n: number) => ANGKA[n] ?? String(n)
 
 // DRAFT: angka dari desain v3. Ganti dengan data resmi (sektor otomatis dari tabel `sectors` kalau sudah terisi).
-export const STATS = { sektor: 24, pengurus: 120, proker: 18 } as const
+export const STATS = { sektor: 4, pengurus: 61, proker: 24 } as const
 
 export const MEETING_LABEL: Record<string, string> = {
   mubes: "Mubes", muslub: "Muslub", musda: "Musda", rapim: "Rapim", raker: "Raker", rapimda: "Rapimda",
