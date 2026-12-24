@@ -25,7 +25,7 @@ export function SiteNav({ active }: { active?: string }) {
       <div className="wrap">
         <Link className="brand d flex items-center gap-2.5" href="/" onClick={() => setOpen(false)}>
           <Logo />
-          <span>{ORG.short} Subang</span>
+          <span>{ORG.short}</span>
         </Link>
         <div className="menu">
           {NAV.map((n) => (

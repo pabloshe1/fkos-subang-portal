@@ -10,7 +10,7 @@ export function SiteFooter() {
       <div className="wrap">
         <p className="big d">{ORG.slogan}.</p>
         <div className="fc">
-          <div><b className="d" style={{ fontSize: 20 }}>{ORG.short} Subang</b>{ORG.name}, Generasi {ORG.generation}.</div>
+          <div><b className="d" style={{ fontSize: 20 }}>{ORG.short}</b>{ORG.name}, Generasi {ORG.generation}.</div>
           <div><b>Menu</b>{NAV.map((n) => <a key={n.href} href={n.href}>{n.label}</a>)}</div>
           <div><b>Pengurus</b><Link href="/login">Login pengurus</Link><Link href="/struktur">Struktur organisasi</Link></div>
           <div><b>Kontak</b>
@@ -19,7 +19,7 @@ export function SiteFooter() {
             <span>{ORG.address}</span>
           </div>
         </div>
-        <p className="copy">© {new Date().getFullYear()} {ORG.short} Subang · Generasi {ORG.generation}</p>
+        <p className="copy">© {new Date().getFullYear()} {ORG.short} · Generasi {ORG.generation}</p>
       </div>
     </footer>
   )

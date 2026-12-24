@@ -13,7 +13,7 @@ const bricolage = Bricolage_Grotesque({ subsets: ["latin"], weight: ["600", "700
 const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-figtree" })
 
 export const metadata: Metadata = {
-  title: `${ORG.short} Subang | ${ORG.slogan}`,
+  title: `${ORG.short} | ${ORG.slogan}`,
   description: `${ORG.name}: forum pengurus OSIS se-Kabupaten Subang.`,
 }
 
