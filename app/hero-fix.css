@@ -1,0 +1,42 @@
+/* Foto hero: di bawah judul, tidak menutupi tulisan FKOS */
+.lp .hero .blob.ph {
+  position: relative !important;
+  inset: auto !important;
+  width: min(420px, 82vw) !important;
+  height: auto !important;
+  aspect-ratio: 4 / 3 !important;
+  margin: 32px auto 0 !important;
+  transform: rotate(-3deg) !important;
+  border-radius: 28px !important;
+  overflow: hidden !important;
+  z-index: 2;
+  box-shadow: 0 28px 60px -22px rgba(14, 59, 42, .45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp .hero .giant {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tablet & HP: badge Gen 9 tidak menumpuk foto */
+@media (max-width: 900px) {
+  .lp .hero .blob.ph {
+    width: min(340px, 78vw) !important;
+    margin-top: 24px !important;
+    transform: rotate(-2deg) !important;
+  }
+  .lp .hero .glass.g2 {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .lp .hero .blob.ph {
+    width: min(280px, 80vw) !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 22px !important;
+  }
+}
