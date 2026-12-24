@@ -19,6 +19,10 @@ export function BeritaForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    
+    // Guard: cegah double-submit
+    if (submitting) return
+    
     const fd = new FormData(e.currentTarget)
     const urls = urlsRef.current
     if (urls.length === 0) {
@@ -27,15 +31,22 @@ export function BeritaForm() {
     fd.set("image_urls", JSON.stringify(urls))
     setSubmitting(true)
     setMsg(null)
-    const res = await createNews(fd)
-    setSubmitting(false)
-    if (res?.ok) {
-      setMsg({ type: "ok", text: "✅ Berita tersimpan & tayang." })
-      e.currentTarget.reset()
-      handleImagesChange([])
-      router.refresh()
-    } else {
-      setMsg({ type: "err", text: "❌ Gagal: " + (res?.error || "terjadi kesalahan") })
+    
+    try {
+      const res = await createNews(fd)
+      if (res?.ok) {
+        setMsg({ type: "ok", text: "✅ Berita tersimpan & tayang." })
+        e.currentTarget.reset()
+        handleImagesChange([])
+        router.refresh()
+      } else {
+        setMsg({ type: "err", text: "❌ Gagal: " + (res?.error || "terjadi kesalahan") })
+      }
+    } catch (err: any) {
+      setMsg({ type: "err", text: "❌ Error: " + (err?.message || "unknown error") })
+    } finally {
+      // PASTI dipanggil, sukses atau gagal
+      setSubmitting(false)
     }
   }
 
@@ -59,7 +70,11 @@ export function BeritaForm() {
             <option value="draft">Draft</option>
             <option value="published">Publish</option>
           </select>
-          <button disabled={submitting} className="rounded-lg bg-[#0E3B2A] px-6 py-2 text-sm font-semibold text-white transition hover:bg-[#0a2d20] disabled:opacity-50 dark:bg-[#F2B705] dark:text-[#0E3B2A] dark:hover:brightness-110 border border-white/10">
+          <button 
+            type="submit"
+            disabled={submitting} 
+            className="rounded-lg bg-[#0E3B2A] px-6 py-2 text-sm font-semibold text-white transition hover:bg-[#0a2d20] disabled:opacity-50 dark:bg-[#F2B705] dark:text-[#0E3B2A] dark:hover:brightness-110 border border-white/10"
+          >
             {submitting ? "Menyimpan..." : "Simpan"}
           </button>
         </div>
