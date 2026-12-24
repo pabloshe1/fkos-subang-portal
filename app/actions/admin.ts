@@ -133,3 +133,30 @@ export async function deleteNews(id: string): Promise<{ ok: boolean; error?: str
     return { ok: false, error: e?.message || "unknown error" }
   }
 }
+
+export async function saveHeroPhoto(url: string): Promise<{ ok: boolean; error?: string }> {
+  if (!(await requireSuperAdmin())) return { ok: false, error: "bukan super admin" }
+  try {
+    if (!url) return { ok: false, error: "url kosong" }
+    await serviceClient().from("hero_photo").delete().not("id", "is", null)
+    const { error } = await serviceClient().from("hero_photo").insert({ url })
+    if (error) return { ok: false, error: error.message }
+    revalidatePath("/")
+    revalidatePath("/dashboard/hero")
+    return { ok: true }
+  } catch (e: any) {
+    return { ok: false, error: e?.message || "unknown" }
+  }
+}
+
+export async function deleteHeroPhoto(): Promise<{ ok: boolean; error?: string }> {
+  if (!(await requireSuperAdmin())) return { ok: false, error: "bukan super admin" }
+  try {
+    await serviceClient().from("hero_photo").delete().not("id", "is", null)
+    revalidatePath("/")
+    revalidatePath("/dashboard/hero")
+    return { ok: true }
+  } catch (e: any) {
+    return { ok: false, error: e?.message || "unknown" }
+  }
+}
