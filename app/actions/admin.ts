@@ -15,6 +15,7 @@ async function requireSuperAdmin(): Promise<boolean> {
   return (profile?.role === "super_admin" || profile?.role_app === "super_admin")
 }
 
+// ... (keep approveUser, rejectUser, createDepartment as is) ...
 export async function approveUser(fd: FormData): Promise<void> {
   if (!(await requireSuperAdmin())) return
   const userId = String(fd.get("userId") ?? "")
@@ -48,13 +49,16 @@ export async function createNews(fd: FormData): Promise<{ ok: boolean; error?: s
   try {
     const data: Record<string, any> = {}
     for (const [k, v] of fd.entries()) {
-      if (k === "image_urls") continue
+      if (k === "image_urls" || k === "news_id") continue
       data[k] = v instanceof File ? "" : String(v)
     }
     if (!data.title) return { ok: false, error: "judul kosong" }
     if (!data.slug) data.slug = String(data.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
     if (!data.excerpt && data.content) data.excerpt = String(data.content).slice(0, 150) + "..."
     if (data.status === "published" && !data.published_at) data.published_at = new Date().toISOString()
+    
+    // Handle boolean is_featured
+    data.is_featured = data.is_featured === "on" || data.is_featured === "true"
 
     const raw = fd.get("image_urls")
     let urls: string[] = []
@@ -70,6 +74,50 @@ export async function createNews(fd: FormData): Promise<{ ok: boolean; error?: s
       const rows = urls.map((url, idx) => ({ news_id: newsData.id, url, sort_order: idx }))
       const { error: imgError } = await serviceClient().from("news_images").insert(rows)
       if (imgError) return { ok: false, error: "berita masuk, tapi galeri gagal: " + imgError.message }
+    }
+
+    revalidatePath("/dashboard/berita")
+    revalidatePath("/")
+    return { ok: true }
+  } catch (e: any) {
+    return { ok: false, error: e?.message || "unknown error" }
+  }
+}
+
+export async function updateNews(fd: FormData): Promise<{ ok: boolean; error?: string }> {
+  if (!(await requireSuperAdmin())) return { ok: false, error: "bukan super admin" }
+  try {
+    const id = String(fd.get("news_id"))
+    if (!id) return { ok: false, error: "ID berita tidak ditemukan" }
+
+    const data: Record<string, any> = {}
+    for (const [k, v] of fd.entries()) {
+      if (k === "image_urls" || k === "news_id") continue
+      data[k] = v instanceof File ? "" : String(v)
+    }
+    
+    // Handle boolean
+    data.is_featured = data.is_featured === "on" || data.is_featured === "true"
+    
+    // Jika cover_url kosong tapi ada galeri, pakai foto pertama
+    const raw = fd.get("image_urls")
+    let urls: string[] = []
+    if (raw) { try { urls = JSON.parse(String(raw)) } catch { urls = [] } }
+    if (!Array.isArray(urls)) urls = []
+    if (!data.cover_url && urls.length > 0) data.cover_url = urls[0]
+
+    const { error: updateError } = await serviceClient()
+      .from("news_posts").update(data).eq("id", id)
+    if (updateError) return { ok: false, error: updateError.message }
+
+    // Handle Galeri: Jika ada URL baru dikirim, ganti semua gambar lama dengan yang baru
+    if (urls.length > 0) {
+      // Hapus gambar lama
+      await serviceClient().from("news_images").delete().eq("news_id", id)
+      // Insert gambar baru
+      const rows = urls.map((url, idx) => ({ news_id: id, url, sort_order: idx }))
+      const { error: imgError } = await serviceClient().from("news_images").insert(rows)
+      if (imgError) console.error("Update images error:", imgError.message)
     }
 
     revalidatePath("/dashboard/berita")
